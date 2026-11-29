@@ -47,7 +47,7 @@ export const comparison = [
   {
     situation: 'Saber si hay un repuesto',
     before: 'Ir a mirar la caja',
-    after: 'Stock al día con alerta de faltantes',
+    after: 'Stock al día; con Pro, alertas de faltantes',
   },
   {
     situation: 'Quién está con qué equipo',
@@ -70,8 +70,8 @@ export const features = [
   {
     icon: 'Package',
     title: 'Repuestos e inventario',
-    text: 'Entradas, salidas y stock al día. El sistema te avisa cuando algo se está acabando.',
-    tag: 'Stock bajo',
+    text: 'Entradas, salidas y stock al día en todos los planes. Con Pro, además, alertas de stock bajo y pedidos a tus proveedores por WhatsApp.',
+    tag: 'Alertas: Pro',
   },
   {
     icon: 'Users',
@@ -81,14 +81,26 @@ export const features = [
   {
     icon: 'Receipt',
     title: 'Facturación y pagos',
-    text: 'Imprime la factura desde la orden y registra el pago sin planillas aparte.',
+    text: 'Imprime la factura, recibe anticipos, elige el método de cobro y deja el comprobante de pago en la misma orden.',
   },
   {
     icon: 'ChartLine',
     title: 'Métricas del taller',
-    text: 'Equipos activos, entregados e ingresos por período en un solo tablero.',
+    text: 'Dashboard esencial con equipos activos y entregados. Con Pro, el tablero completo con ingresos, costos y ganancia.',
+    tag: 'Completo: Pro',
   },
 ];
+
+// Módulos del carrusel. plan: 'both' = Básico y Pro, 'pro' = solo Pro.
+export const modules = [
+  { icon: 'HandCoins', title: 'Anticipos', text: 'Recibe un abono al ingresar el equipo y queda descontado del total al cobrar.', plan: 'both' },
+  { icon: 'Wallet', title: 'Métodos de cobro', text: 'Registra cómo te pagó el cliente en cada cobro y mantén tus cierres ordenados.', plan: 'both' },
+  { icon: 'FileCheck', title: 'Comprobantes de pago', text: 'Adjunta el comprobante a la orden y mantén el respaldo de cada cobro.', plan: 'both' },
+  { icon: 'BellRing', title: 'Alertas de stock', text: 'Te avisa cuando un repuesto se está acabando, antes de quedarte sin él.', plan: 'pro' },
+  { icon: 'MessageCircle', title: 'Reposición por WhatsApp', text: 'Arma el pedido de repuestos y envíalo a tus proveedores por WhatsApp.', plan: 'pro' },
+  { icon: 'CircuitBoard', title: 'Esquemáticos por modelo', text: 'Guarda esquemáticos y boardview por modelo y ábrelos desde la orden.', plan: 'pro' },
+  { icon: 'ChartLine', title: 'Ingresos, costos y ganancia', text: 'El dashboard completo muestra cuánto entra, cuánto cuesta y cuánto ganas.', plan: 'pro' },
+] as const;
 
 export const steps = [
   { title: 'Recibes el equipo', text: 'Creas la orden con marca, modelo, falla y datos del cliente.' },
@@ -119,6 +131,10 @@ export const faqs = [
     q: '¿Puedo usar la marca de mi taller?',
     a: 'Sí. Desde la configuración subes tu logo y eliges el color de tu taller.',
   },
+  {
+    q: '¿Qué diferencia hay entre Básico y Pro?',
+    a: 'Ambos incluyen órdenes, QR, clientes, inventario, anticipos, métodos de cobro y comprobantes. Pro suma hasta 8 técnicos, dashboard completo con ingresos y ganancia, alertas de stock, reposición con pedidos por WhatsApp y esquemáticos por modelo.',
+  },
 ];
 
 // Planes de respaldo: la landing lee el catálogo real de GET /api/billing/planes (ver plans.ts).
@@ -133,6 +149,7 @@ export const plans = [
     features: [
       'Hasta 3 técnicos (incluido el administrador)',
       'Reparaciones, clientes e inventario',
+      'Anticipos, métodos de cobro y comprobantes de pago',
       'Dashboard esencial',
     ],
     highlighted: false,
@@ -142,13 +159,14 @@ export const plans = [
     name: 'Pro',
     price: 99900,
     priceUsd: 30,
-    tagline: 'Para el taller con equipo: controla tu stock y lo que ganas.',
+    tagline: 'Para el taller con equipo: controla tu stock, tus proveedores y lo que ganas.',
     features: [
       'Hasta 8 técnicos (incluido el administrador)',
-      'Reparaciones, clientes e inventario',
-      'Dashboard completo',
+      'Todo lo del plan Básico',
+      'Dashboard completo: ingresos, costos y ganancia',
       'Alertas de stock',
-      'Métricas avanzadas: ingresos, costos y ganancia',
+      'Reposición con pedido a proveedores por WhatsApp',
+      'Esquemáticos y boardview por modelo',
     ],
     highlighted: true,
   },

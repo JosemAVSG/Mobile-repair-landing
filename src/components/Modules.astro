@@ -1,0 +1,29 @@
+---
+import * as icons from 'lucide-static';
+import { modules } from '../data/site';
+import ModuleCarousel from './islands/ModuleCarousel';
+
+// Same icon treatment as Icon.astro, pre-rendered so the island needs no icon library.
+const toSvg = (name: string) =>
+  String((icons as Record<string, string>)[name])
+    .replace(/class="[^"]*"/, 'class="size-6" aria-hidden="true" focusable="false"')
+    .replace(/ width="24"/, '')
+    .replace(/ height="24"/, '')
+    .replace(/stroke-width="2"/, 'stroke-width="1.75"');
+
+const slides = modules.map((m) => ({ ...m, iconSvg: toSvg(m.icon) }));
+---
+
+<section id="modulos" aria-labelledby="modulos-titulo" class="pb-20 sm:pb-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 id="modulos-titulo" class="max-w-xl text-3xl font-extrabold tracking-[-0.02em] sm:text-[2.75rem] sm:leading-tight">
+      Lo que hace Fixtra por tu taller.
+    </h2>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      Cobros, repuestos y proveedores en el mismo lugar. Cada módulo indica si viene en Básico y Pro o solo en Pro.
+    </p>
+    <div class="mt-10">
+      <ModuleCarousel client:visible slides={slides} />
+    </div>
+  </div>
+</section>
