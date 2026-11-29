@@ -46,3 +46,28 @@ export const CURRENCY_OPTIONS = [
   { value: 'cop', label: 'COP · pesos' },
   { value: 'usd', label: 'USD · dólares' },
 ];
+
+export const IMAGE_BASE_PATH = '/images/dashboard';
+export const VIDEO_BASE_PATH = '/videos';
+/** Fraction of a clip that must be on screen before it plays. */
+export const VIDEO_VISIBLE_RATIO = 0.6;
+
+export const MEDIA_FIT_CLASS = {
+  cover: 'object-cover object-top',
+  contain: 'object-contain',
+} as const;
+export const VIEWER_CLOSE_LABEL = 'Cerrar';
+export const VIEWER_OPEN_PREFIX = 'Ampliar: ';
+
+// Illustrative placeholders only; none of this is real data.
+export const RECEIPT_ILLUSTRATION = {
+  label: 'Ilustración: la foto de un comprobante de pago con los botones aprobar y rechazar.',
+  caption: 'Comprobante recibido',
+  approve: 'Aprobar',
+  reject: 'Rechazar',
+};
+
+export const BOARD_ILLUSTRATION = {
+  label: 'Ilustración: esquema simplificado de una placa electrónica con chips y pistas.',
+  model: 'MODELO',
+};

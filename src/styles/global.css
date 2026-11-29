@@ -181,3 +181,21 @@
     }
   }
 }
+
+/* Module carousel illustrations: motion only when the user has not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ill-pulse {
+    50% { opacity: 0.55; }
+  }
+  @keyframes ill-rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ill-dash {
+    to { stroke-dashoffset: -24; }
+  }
+  .ill-pulse { animation: ill-pulse 1.8s ease-in-out infinite; }
+  .ill-rise { animation: ill-rise 700ms var(--ease-out) both; }
+  .ill-chip { animation: ill-rise 500ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+  .ill-trace { stroke-dasharray: 6 6; animation: ill-dash 1.6s linear infinite; }
+}

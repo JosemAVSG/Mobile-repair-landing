@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CAROUSEL_LABEL } from './constants';
+import SlideMedia from './SlideMedia';
 import type { ModuleSlide } from './types';
 
 interface Props {
@@ -44,7 +45,7 @@ export default function ModuleCarousel({ slides }: Props) {
             key={s.title}
             aria-roledescription="diapositiva"
             aria-label={`${i + 1} de ${slides.length}`}
-            className="w-[82%] shrink-0 snap-start rounded-lg border border-border bg-surface p-6 sm:w-[22rem]"
+            className={`flex w-[85%] shrink-0 snap-start flex-col rounded-lg border border-border bg-surface p-6 sm:w-[24rem]`}
           >
             <div className="flex items-start justify-between gap-3">
               <span className="text-kapton-ink" dangerouslySetInnerHTML={{ __html: s.iconSvg ?? '' }} />
@@ -54,6 +55,11 @@ export default function ModuleCarousel({ slides }: Props) {
                 {s.plan === 'pro' ? 'Solo Pro' : 'Básico y Pro'}
               </span>
             </div>
+            {s.media && (
+              <div className="mt-5">
+                <SlideMedia media={s.media} title={s.title} />
+              </div>
+            )}
             <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
             <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
           </li>
