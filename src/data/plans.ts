@@ -1,4 +1,5 @@
 import { plans as fallbackPlans } from './site';
+import { annualFromMonthly } from '../lib/billing';
 
 // Si el API todavía no informa precioUsd (backend sin actualizar), se usa el de respaldo del mismo plan.
 const fallbackUsd = (id: string): number => fallbackPlans.find((f) => f.id === id)?.priceUsd ?? 0;
@@ -9,6 +10,10 @@ export interface Plan {
   price: number;
   /** Precio mensual en USD (se paga en USDT fuera de Colombia). */
   priceUsd: number;
+  /** Precio anual en COP (2 meses gratis). */
+  priceAnnual: number;
+  /** Precio anual en USD. */
+  priceUsdAnnual: number;
   tagline: string;
   features: readonly string[];
   highlighted: boolean;
@@ -20,6 +25,8 @@ interface ApiPlan {
   descripcion?: string | null;
   precioCop: number;
   precioUsd?: number | null;
+  precioCopAnual?: number | null;
+  precioUsdAnual?: number | null;
   features: string[];
   destacado: boolean;
 }
@@ -38,15 +45,21 @@ export async function getPlans(): Promise<readonly Plan[]> {
     const body = await res.json();
     const list: ApiPlan[] = body?.data ?? body;
     if (!Array.isArray(list) || list.length === 0) throw new Error('catálogo vacío');
-    return list.map((p) => ({
-      id: p.plan.toLowerCase(),
-      name: p.nombre,
-      price: p.precioCop,
-      priceUsd: p.precioUsd ?? fallbackUsd(p.plan.toLowerCase()),
-      tagline: p.descripcion ?? '',
-      features: p.features,
-      highlighted: p.destacado,
-    }));
+    return list.map((p) => {
+      const priceUsd = p.precioUsd ?? fallbackUsd(p.plan.toLowerCase());
+      return {
+        id: p.plan.toLowerCase(),
+        name: p.nombre,
+        price: p.precioCop,
+        priceUsd,
+        // Si el API aún no informa el anual, se aplica la regla compartida (mensual x 10).
+        priceAnnual: p.precioCopAnual ?? annualFromMonthly(p.precioCop, 'cop'),
+        priceUsdAnnual: p.precioUsdAnual ?? annualFromMonthly(priceUsd, 'usd'),
+        tagline: p.descripcion ?? '',
+        features: p.features,
+        highlighted: p.destacado,
+      };
+    });
   } catch (e) {
     console.warn(`[plans] usando precios de respaldo: ${(e as Error).message}`);
     return fallbackPlans;

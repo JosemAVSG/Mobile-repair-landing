@@ -36,12 +36,6 @@ export const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
 
 export const CAROUSEL_LABEL = 'Módulos de Fixtra';
 
-/**
- * PLACEHOLDER pending product decision: yearly = monthly * 12 * (1 - ANNUAL_DISCOUNT).
- * The billing API does not support annual billing yet; the yearly view is a price reference only.
- */
-export const ANNUAL_DISCOUNT = 2 / 12; // "2 meses gratis" (~16,7 %): paga 10 meses, usa 12
-
 export const CURRENCY_OPTIONS = [
   { value: 'cop', label: 'COP · pesos' },
   { value: 'usd', label: 'USD · dólares' },
