@@ -1,12 +1,10 @@
 ---
 import { site } from '../data/site';
 import { getPlans } from '../data/plans';
-import Icon from './Icon.astro';
+import PlanComparison from './arc/blocks/plan-comparison/plan-comparison';
 
 const plans = await getPlans();
-const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
-const usd = (n: number) => `US$${n}`;
-// Sin precio en USD para algún plan no se ofrece el selector (todo queda en pesos)
+// Sin precio en USD para algún plan no se ofrece la moneda (todo queda en pesos)
 const hasUsd = plans.every((p) => p.priceUsd > 0);
 ---
 
@@ -20,88 +18,15 @@ const hasUsd = plans.every((p) => p.priceUsd > 0);
         Prueba {site.name} gratis por {site.trialDays} días con todas las funciones. Sin tarjeta para empezar; cancela
         cuando quieras.
       </p>
-      {
-        hasUsd && (
-          <div class="mt-6 flex flex-wrap items-center gap-3">
-            <span class="label-mono text-muted">Ver precios en</span>
-            <div
-              role="group"
-              aria-label="Moneda de los precios"
-              data-currency-seg
-              class="currency-seg relative inline-grid grid-flow-col auto-cols-auto rounded-md border border-border p-1"
-            >
-              <button type="button" data-currency-btn="cop" aria-pressed="true" class="currency-cell currency-btn">
-                COP · pesos
-              </button>
-              <button type="button" data-currency-btn="usd" aria-pressed="false" class="currency-cell currency-btn">
-                USD · dólares
-              </button>
-              <div
-                aria-hidden="true"
-                class="currency-thumb pointer-events-none absolute inset-0 grid grid-flow-col auto-cols-auto p-1"
-              >
-                <span class="currency-cell">COP · pesos</span>
-                <span class="currency-cell">USD · dólares</span>
-              </div>
-            </div>
-          </div>
-        )
-      }
     </div>
 
-    <ul class="mt-12 grid gap-6 md:max-w-3xl md:grid-cols-2">
-      {
-        plans.map((plan) => (
-          <li
-            class:list={[
-              'relative flex flex-col rounded-lg border bg-surface p-6 sm:p-8',
-              plan.highlighted ? 'border-2 border-kapton' : 'border-border',
-            ]}
-          >
-            {plan.highlighted && (
-              <span class="label-mono absolute -top-3 left-6 rounded-sm bg-kapton px-2 py-0.5 text-ink">
-                Más elegido
-              </span>
-            )}
-            <h3 class="font-display text-xl font-bold">{plan.name}</h3>
-            <p class="mt-2 min-h-12 text-sm text-muted">{plan.tagline}</p>
-            <p class="mt-6 flex items-baseline gap-1.5">
-              <span class="cur-cop text-4xl font-extrabold tracking-[-0.02em]">{cop.format(plan.price)}</span>
-              <span class="cur-cop text-sm text-muted">COP / mes</span>
-              {hasUsd && (
-                <>
-                  <span class="cur-usd text-4xl font-extrabold tracking-[-0.02em]">{usd(plan.priceUsd)}</span>
-                  <span class="cur-usd text-sm text-muted">USD / mes</span>
-                </>
-              )}
-            </p>
-            <ul class="mt-6 flex-1 space-y-3 border-t border-border pt-6 text-sm">
-              {plan.features.map((f) => (
-                <li class="flex gap-2.5">
-                  <span class="mt-0.5 shrink-0 text-success">
-                    <Icon name="Check" class="size-4" />
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <a
-              data-signup-plan={plan.id}
-              href={`${site.signupUrl}?plan=${plan.id}`}
-              class:list={[
-                'mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 font-semibold transition-[filter] duration-[120ms]',
-                plan.highlighted
-                  ? 'bg-kapton text-ink hover:brightness-95'
-                  : 'border-2 border-ink text-ink hover:bg-bench',
-              ]}
-            >
-              Empezar prueba gratis
-              <Icon name="ArrowRight" class="size-5" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="mt-12">
+      <PlanComparison
+        client:visible
+        plans={plans.map(({ id, name, price, priceUsd, tagline, highlighted }) => ({ id, name, price, priceUsd, tagline, highlighted }))}
+        signupUrl={site.signupUrl}
+      />
+    </div>
 
     <p class="cur-cop mt-8 text-sm text-muted">
       Precios en pesos colombianos. El cobro es mensual con tarjeta a través de Wompi; puedes cambiar de plan o
@@ -120,86 +45,16 @@ const hasUsd = plans.every((p) => p.priceUsd > 0);
 </section>
 
 <style is:global>
-  /* Por defecto pesos; <html data-currency="usd"> cambia lo que se ve. Sin JS se queda en pesos. */
+  /* Las notas de pago siguen la moneda elegida en la tabla (isla): <html data-currency="usd"> cambia lo que se ve.
+     Sin JS se queda en pesos. */
   .cur-usd {
     display: none;
-  }
-  :root[data-currency='usd'] .cur-usd {
-    display: inline;
   }
   :root[data-currency='usd'] p.cur-usd {
     display: block;
   }
-  :root[data-currency='usd'] .cur-cop {
+  :root[data-currency='usd'] p.cur-cop {
     display: none;
-  }
-  .currency-cell {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border-radius: 0.25rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1;
-  }
-  .currency-btn {
-    position: relative;
-    color: var(--color-muted, inherit);
-    transition: background-color 120ms, color 120ms;
-  }
-  /* Sin JS el botón activo se pinta por sí mismo; con JS lo hace el thumb elástico. */
-  .currency-btn[aria-pressed='true'] {
-    background: var(--color-ink, #161a1f);
-    color: var(--color-bench, #fff);
-  }
-  .currency-thumb {
-    display: none;
-  }
-
-  /* Thumb elástico (mismo efecto que el selector de la app): los bordes del thumb se animan por separado;
-     el borde que avanza va rápido y el que lo sigue, más lento y con rebote = estira y recoge. Las
-     propiedades están registradas para que el navegador pueda interpolarlas. */
-  @property --rs-l {
-    syntax: '<length>';
-    inherits: true;
-    initial-value: 0px;
-  }
-  @property --rs-r {
-    syntax: '<length>';
-    inherits: true;
-    initial-value: 0px;
-  }
-  .currency-seg[data-js] .currency-btn[aria-pressed='true'] {
-    background: transparent;
-    color: var(--color-muted, inherit);
-  }
-  .currency-seg[data-js] .currency-thumb {
-    display: grid;
-    background: var(--color-ink, #161a1f);
-    color: var(--color-bench, #fff);
-    clip-path: inset(0.25rem var(--rs-r) 0.25rem var(--rs-l) round 0.25rem);
-  }
-  .currency-seg[data-js][data-ready] .currency-thumb {
-    transition:
-      --rs-l 320ms cubic-bezier(0.34, 1.4, 0.64, 1),
-      --rs-r 180ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .currency-seg[data-js][data-ready][data-dir='backward'] .currency-thumb {
-    transition:
-      --rs-l 180ms cubic-bezier(0.23, 1, 0.32, 1),
-      --rs-r 320ms cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-  .currency-seg[data-snap] .currency-thumb {
-    transition: none !important;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .currency-seg[data-js][data-ready] .currency-thumb,
-    .currency-seg[data-js][data-ready][data-dir='backward'] .currency-thumb {
-      transition: none;
-    }
   }
 </style>
 
@@ -217,72 +72,21 @@ const hasUsd = plans.every((p) => p.priceUsd > 0);
   const country = guessCountry(tz);
   const ref = currentRef(window.location.search);
 
-  const read = () => {
+  const saved = (() => {
     try {
       return localStorage.getItem(CURRENCY_KEY);
     } catch {
       return null;
     }
-  };
+  })();
 
-  const seg = document.querySelector<HTMLElement>('[data-currency-seg]');
-  const thumb = seg?.querySelector<HTMLElement>('.currency-thumb');
-  let prevIndex = -1;
-
-  // Ubica el thumb sobre el botón activo midiendo con rects fraccionarios. Con animate=false (carga,
-  // cambio de tamaño) se reubica sin transición: solo la selección estira la goma.
-  function place(animate: boolean) {
-    if (!seg || !thumb) return;
-    const buttons = Array.from(seg.querySelectorAll<HTMLButtonElement>('[data-currency-btn]'));
-    const index = Math.max(0, buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
-    const o = thumb.getBoundingClientRect();
-    const r = buttons[index].getBoundingClientRect();
-    if (!o.width) return;
-    const left = Math.round((r.left - o.left) * 100) / 100;
-    const right = Math.round((o.right - r.right) * 100) / 100;
-    seg.dataset.dir = index >= prevIndex ? 'forward' : 'backward';
-    prevIndex = index;
-    if (!animate) {
-      seg.setAttribute('data-snap', '');
-      requestAnimationFrame(() => seg.removeAttribute('data-snap'));
-    }
-    seg.style.setProperty('--rs-l', `${left}px`);
-    seg.style.setProperty('--rs-r', `${right}px`);
-  }
-
-  function apply(currency: 'cop' | 'usd', animate = true) {
-    document.documentElement.dataset.currency = currency;
-    document.querySelectorAll<HTMLButtonElement>('[data-currency-btn]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.currencyBtn === currency));
-    });
-    place(animate);
-  }
+  // Moneda inicial para las notas de pago; la tabla (isla) la cambia después con su selector.
+  // Sin nota en dólares (algún plan sin precio USD) todo queda en pesos.
+  if (document.querySelector('.cur-usd')) document.documentElement.dataset.currency = detectCurrency(tz, saved);
 
   // Los botones "Empezar prueba gratis" llevan el país deducido como pista (el registro lo preselecciona)
   // y el código del promotor del link, si lo hay
   document.querySelectorAll<HTMLAnchorElement>('a[data-signup-plan]').forEach((a) => {
     a.href = signupHref(a.href, a.dataset.signupPlan ?? '', country, ref);
-  });
-
-  seg?.setAttribute('data-js', '');
-  apply(detectCurrency(tz, read()), false);
-  // Las transiciones se activan tras la primera medición (sin deslizar al cargar).
-  requestAnimationFrame(() => seg?.setAttribute('data-ready', ''));
-  // Re-mide si cambia el tamaño o carga la fuente, sin animar.
-  const remeasure = () => place(false);
-  window.addEventListener('resize', remeasure);
-  document.fonts?.ready.then(remeasure).catch(() => {});
-  if (seg && typeof ResizeObserver !== 'undefined') new ResizeObserver(remeasure).observe(seg);
-
-  document.querySelectorAll<HTMLButtonElement>('[data-currency-btn]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const currency = b.dataset.currencyBtn === 'usd' ? 'usd' : 'cop';
-      try {
-        localStorage.setItem(CURRENCY_KEY, currency);
-      } catch {
-        /* sin almacenamiento: vale solo para esta visita */
-      }
-      apply(currency);
-    });
   });
 </script>

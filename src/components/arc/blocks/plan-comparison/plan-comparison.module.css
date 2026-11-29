@@ -1,0 +1,132 @@
+/* Arc UI tokens remapped to the landing's locked palette. Scoped here: global.css is untouched. */
+.comparison {
+  --background: var(--color-surface);
+  --foreground: var(--color-ink);
+  --surface: var(--color-surface);
+  --surface-muted: var(--color-bench);
+  --border: var(--color-border);
+  --border-subtle: var(--color-border);
+  --text-secondary: var(--color-muted);
+  --text-muted: var(--color-muted);
+  --accent: var(--color-kapton);
+  --success: var(--color-success);
+  --danger: var(--color-danger);
+  --control-track: var(--color-subtle);
+  --control-track-hover: var(--color-muted);
+  --control-on: var(--color-kapton);
+  --control-thumb: var(--color-surface);
+  --control-thumb-on: var(--color-surface);
+  --control-thumb-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 30%, transparent);
+  --control-height-sm: 2.25rem;
+  --control-height-md: 2.75rem;
+  --control-height-lg: 3rem;
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-pill: 9999px;
+  --shadow-resting: 0 1px 2px color-mix(in oklab, var(--color-ink) 12%, transparent);
+  --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem;
+  --text-xs: .75rem; --text-sm: .875rem; --text-base: 1rem; --text-2xl: 1.5rem; --text-3xl: 1.75rem;
+  --font-body: var(--font-sans);
+  --tracking-body: 0; --tracking-display: -.02em;
+  --leading-body: 1.5; --leading-display: 1.15;
+  --duration-instant: .1s; --duration-fast: .15s; --duration-standard: .2s;
+  --ease-standard: cubic-bezier(.22, 1, .36, 1);
+}
+.comparison { box-sizing: border-box; width: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); color: var(--foreground); font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: var(--tracking-body); line-height: var(--leading-body); }
+.comparison *, .comparison *::before, .comparison *::after { box-sizing: border-box; }
+
+/* Intro */
+.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding: 32px 32px 24px; }
+.intro > div:first-child { min-width: 0; max-width: 560px; }
+.intro h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800; letter-spacing: var(--tracking-display); line-height: var(--leading-display); text-wrap: balance; }
+.intro p { max-width: 46ch; margin: 8px 0 0; color: var(--text-secondary); text-wrap: pretty; }
+.controls { display: flex; flex: none; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 12px 16px; }
+.billing { display: grid; flex: none; justify-items: end; gap: 6px; }
+.billing small { min-height: 16px; color: var(--text-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+
+/* Filter bar */
+.filter { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 8px 16px; border-top: 1px solid var(--border); padding: 8px 32px; }
+.filter > div:first-child { display: flex; align-items: baseline; gap: 10px; }
+.filterTitle { font-size: var(--text-sm); font-weight: 600; }
+.featureCount { min-width: 11ch; color: var(--text-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.filter > button { flex: none; }
+
+/* Matrix */
+.matrix { border-top: 1px solid var(--border); }
+.planHeader, .featureRow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); }
+/* Plan cells share three row tracks (name, price, button), so a description that wraps in one column keeps prices and buttons level. */
+.planHeader { grid-template-rows: auto auto auto; }
+.featureHeader { grid-row: 1 / span 3; display: flex; align-items: end; padding: 0 16px 20px 32px; color: var(--text-muted); font-size: var(--text-xs); }
+.planCell { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; min-width: 0; align-content: start; border-left: 1px solid var(--border); padding: 20px; transition: background-color var(--duration-standard) var(--ease-standard); }
+.planCell.planFeatured, .featureValue.valueFeatured { background: color-mix(in oklab, var(--color-kapton) 10%, transparent); }
+.planTop h4 { margin: 0; font-family: var(--font-display); font-size: var(--text-base); font-weight: 700; letter-spacing: -.01em; }
+.planTop h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.badge { border-radius: 4px; background: var(--color-kapton); padding: 2px 6px; color: var(--color-ink); font-family: var(--font-mono); font-size: .6875rem; font-weight: 500; letter-spacing: .06em; line-height: 1.4; text-transform: uppercase; }
+.planTop > span { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--text-xs); }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 16px 0 14px; }
+.priceValue { display: inline-flex; min-width: 3ch; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800; letter-spacing: var(--tracking-display); line-height: 1; font-variant-numeric: tabular-nums; }
+.pricePeriod { color: var(--text-muted); font-size: var(--text-xs); white-space: nowrap; }
+.priceNote { flex-basis: 100%; min-height: 1.5em; color: var(--text-muted); font-size: var(--text-xs); }
+.priceNote strong { color: var(--color-kapton-ink); font-weight: 600; }
+.cta { display: inline-flex; width: 100%; min-height: var(--control-height-md); align-items: center; justify-content: center; border: 1px solid var(--foreground); border-radius: var(--radius-control); padding: 0 var(--space-3); color: var(--foreground); font-size: var(--text-sm); font-weight: 600; text-align: center; text-decoration: none; transition: filter var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard); }
+.cta:hover { background: var(--surface-muted); }
+.ctaPrimary { border-color: var(--color-kapton); background: var(--color-kapton); }
+.ctaPrimary:hover { background: var(--color-kapton); filter: brightness(.95); }
+.group { border-top: 1px solid var(--border); }
+.groupTitle { padding: 8px 32px; background: var(--surface-muted); color: var(--text-muted); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.featureName small { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--text-xs); }
+.text { font-weight: 600; color: var(--foreground); }
+.featureRow { overflow: hidden; border-bottom: 1px solid var(--border-subtle); }
+.featureRow:last-child { border-bottom: 0; }
+.featureName, .featureValue { display: flex; min-width: 0; min-height: 44px; align-items: center; padding: 10px 20px; }
+.featureName { flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 32px; color: var(--foreground); }
+.featureValue { border-left: 1px solid var(--border); color: var(--text-secondary); transition: background-color var(--duration-standard) var(--ease-standard), color var(--duration-standard) var(--ease-standard); }
+.featureValue.valueSelected { color: var(--foreground); }
+.included { display: inline-flex; align-items: center; gap: 6px; color: var(--foreground); }
+.included svg { color: var(--success); }
+.unavailable { color: var(--text-muted); }
+.mobilePlan { display: none; }
+
+.footer { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 8px 24px; border-top: 1px solid var(--border); padding: 12px 32px; color: var(--text-muted); font-size: var(--text-xs); }
+.footer p { min-height: 1.4em; margin: 0; color: var(--text-secondary); text-align: right; }
+
+@media (hover: hover) and (pointer: fine) {
+  .featureRow:hover .featureName { color: var(--foreground); }
+}
+
+/* Layout follows the block width (data-size, measured in the component), not the viewport. */
+/* Medium: keep three columns, tighten the gutters. */
+.comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .intro { flex-direction: column; align-items: flex-start; padding: 24px 20px 20px; }
+.comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .controls { justify-content: flex-start; }
+.comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .billing { justify-items: start; }
+.comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .filter, .comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .groupTitle { padding-inline: 20px; }
+.comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .featureHeader, .comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .featureName { padding-left: 20px; }
+.comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .planCell { padding: 16px 14px; }
+.comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .featureValue { padding-inline: 14px; }
+.comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .footer { flex-direction: column; align-items: flex-start; padding-inline: 20px; }
+.comparison:is([data-size="md"], [data-size="sm"], [data-size="xs"]) .footer p { text-align: left; }
+
+/* Narrow: the feature name sits above its two values, which stay aligned under the plan columns. */
+.comparison:is([data-size="sm"], [data-size="xs"]) .intro h3 { font-size: var(--text-2xl); }
+.comparison:is([data-size="sm"], [data-size="xs"]) .filter { flex-wrap: wrap; }
+.comparison:is([data-size="sm"], [data-size="xs"]) .planHeader, .comparison:is([data-size="sm"], [data-size="xs"]) .featureRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comparison:is([data-size="sm"], [data-size="xs"]) .featureHeader { display: none; }
+.comparison:is([data-size="sm"], [data-size="xs"]) .planCell { border-left: 0; }
+.comparison:is([data-size="sm"], [data-size="xs"]) .planCell + .planCell { border-left: 1px solid var(--border); }
+.comparison:is([data-size="sm"], [data-size="xs"]) .priceValue { font-size: var(--text-2xl); }
+.comparison:is([data-size="sm"], [data-size="xs"]) .featureName { grid-column: 1 / -1; min-height: 0; padding: 10px 20px 0; color: var(--text-secondary); font-size: var(--text-xs); }
+.comparison:is([data-size="sm"], [data-size="xs"]) .featureValue { min-height: 0; border-left: 0; padding: 4px 14px 10px; }
+.comparison:is([data-size="sm"], [data-size="xs"]) .featureValue:nth-child(2) { padding-left: 20px; }
+.comparison:is([data-size="sm"], [data-size="xs"]) .featureValue + .featureValue { border-left: 1px solid var(--border-subtle); }
+.comparison:is([data-size="sm"], [data-size="xs"]) .planCell:nth-child(2) { padding-left: 20px; }
+.comparison[data-size="xs"] .planCell { padding-inline: 12px; }
+.comparison[data-size="xs"] .planCell:nth-child(2) { padding-left: 16px; }
+.comparison[data-size="xs"] .featureValue { padding-inline: 12px; }
+.comparison[data-size="xs"] .featureValue:nth-child(2) { padding-left: 16px; }
+.comparison[data-size="xs"] .featureName { padding-inline: 16px; }
+.comparison[data-size="xs"] .groupTitle, .comparison[data-size="xs"] .intro, .comparison[data-size="xs"] .filter, .comparison[data-size="xs"] .footer { padding-inline: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .planCell, .featureValue, .cta { transition: none; }
+}
+
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
