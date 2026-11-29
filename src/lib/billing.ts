@@ -1,22 +1,29 @@
+export type Currency = 'cop' | 'usd';
+
+export const MONTHS_PER_YEAR = 12;
+/** Annual billing: the customer pays 10 months and uses 12 ("2 meses gratis"). */
+export const ANNUAL_MONTHS_CHARGED = 10;
+export const FREE_MONTHS = MONTHS_PER_YEAR - ANNUAL_MONTHS_CHARGED;
+
 export interface YearlyPrice {
-  /** Total for twelve months with the discount applied. */
+  /** What is charged once a year. */
   total: number;
   /** The total spread over twelve months. */
   perMonth: number;
 }
 
 const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
+const roundFor = (n: number, currency: Currency): number => (currency === 'cop' ? Math.round(n) : round2(n));
 
-/** Yearly price = monthly * 12 * (1 - discount). COP rounds to whole pesos, USD to 2 decimals. */
-export function yearlyPrice(monthly: number, discount: number, currency: 'cop' | 'usd'): YearlyPrice {
-  const raw = monthly * 12 * (1 - discount);
-  if (currency === 'cop') {
-    const total = Math.round(raw);
-    return { total, perMonth: Math.round(total / 12) };
-  }
-  const total = round2(raw);
-  return { total, perMonth: round2(total / 12) };
+/** Fallback annual price when the API does not send one: monthly x ANNUAL_MONTHS_CHARGED. */
+export const annualFromMonthly = (monthly: number, currency: Currency): number =>
+  roundFor(monthly * ANNUAL_MONTHS_CHARGED, currency);
+
+/** Annual price shown to the customer: the API's value when present and valid, else the shared rule. */
+export function yearlyPrice(monthly: number, currency: Currency, annual?: number | null): YearlyPrice {
+  const total = annual != null && annual > 0 ? roundFor(annual, currency) : annualFromMonthly(monthly, currency);
+  return { total, perMonth: roundFor(total / MONTHS_PER_YEAR, currency) };
 }
 
-/** Discount as a whole percentage for display, e.g. 0.05 -> 5. */
-export const discountPercent = (discount: number): number => Math.round(discount * 100);
+/** Saving label, derived from the 10-of-12 rule (e.g. "2 meses gratis"). */
+export const freeMonthsLabel = (): string => `${FREE_MONTHS} ${FREE_MONTHS === 1 ? 'mes gratis' : 'meses gratis'}`;

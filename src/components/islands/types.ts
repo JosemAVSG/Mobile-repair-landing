@@ -21,6 +21,8 @@ export interface PlanSummary {
   name: string;
   price: number;
   priceUsd: number;
+  priceAnnual: number;
+  priceUsdAnnual: number;
   tagline: string;
   highlighted: boolean;
 }

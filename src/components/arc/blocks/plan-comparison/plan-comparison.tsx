@@ -6,10 +6,10 @@ import { Check } from "lucide-react";
 import SegmentedControl from "../../segmented-control/segmented-control";
 import { Switch } from "../../switch/switch";
 import { motionTokens } from "../../lib/motion-tokens";
-import { ANNUAL_DISCOUNT, COMPARISON_GROUPS } from "@/components/islands/constants";
+import { COMPARISON_GROUPS } from "@/components/islands/constants";
 import { CURRENCY_OPTIONS } from "@/components/islands/constants";
 import type { Billing, CellValue, PlanComparisonProps, PlanSummary } from "@/components/islands/types";
-import { discountPercent, yearlyPrice } from "@/lib/billing";
+import { freeMonthsLabel, yearlyPrice } from "@/lib/billing";
 import { CURRENCY_KEY, detectCurrency, type Currency } from "@/lib/geo";
 import styles from "./plan-comparison.module.css";
 
@@ -67,8 +67,7 @@ function Price({ plan, billing, currency }: { plan: PlanSummary; billing: Billin
   const isUsd = currency === "usd";
   const format = isUsd ? usd : (n: number) => cop.format(n);
   const monthly = isUsd ? plan.priceUsd : plan.price;
-  const y = yearlyPrice(monthly, ANNUAL_DISCOUNT, currency);
-  const save = discountPercent(ANNUAL_DISCOUNT);
+  const y = yearlyPrice(monthly, currency, isUsd ? plan.priceUsdAnnual : plan.priceAnnual);
 
   return (
     <div className={styles.price}>
@@ -78,7 +77,7 @@ function Price({ plan, billing, currency }: { plan: PlanSummary; billing: Billin
         {yearly ? (
           <>
             Equivale a {format(y.perMonth)} / mes{" · "}
-            <strong>Ahorras {save} %</strong>
+            <strong>{freeMonthsLabel()}</strong>
           </>
         ) : (
           "Cobro mensual"
@@ -154,7 +153,7 @@ export function PlanComparison({ plans, signupUrl }: PlanComparisonProps) {
           {hasUsd && <SegmentedControl label="Moneda de los precios" value={activeCurrency} onValueChange={chooseCurrency} options={CURRENCY_OPTIONS} />}
           <div className={styles.billing}>
             <SegmentedControl label="Periodo de cobro" value={billing} onValueChange={(value) => setBilling(value as Billing)} options={BILLING_OPTIONS} />
-            <small>{billing === "yearly" ? `Pago anual, ahorras ${discountPercent(ANNUAL_DISCOUNT)} %` : "Cobro mes a mes"}</small>
+            <small>{billing === "yearly" ? `Pago anual: ${freeMonthsLabel()}` : "Cobro mes a mes"}</small>
           </div>
         </div>
       </div>
@@ -216,7 +215,7 @@ export function PlanComparison({ plans, signupUrl }: PlanComparisonProps) {
       <div className={styles.footer}>
         <span>
           {billing === "yearly"
-            ? `Precio anual de referencia (${discountPercent(ANNUAL_DISCOUNT)} % menos que 12 meses). Hoy el cobro es mensual: el pago anual aún no está disponible.`
+            ? `Pago anual: pagas 10 meses y usas 12 (${freeMonthsLabel()}). Precios por taller.`
             : "Precios por taller, cobro mensual."}
         </span>
       </div>

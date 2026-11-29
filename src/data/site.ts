@@ -176,6 +176,8 @@ export const plans = [
     name: 'Básico',
     price: 49900,
     priceUsd: 15,
+    priceAnnual: 499000,
+    priceUsdAnnual: 150,
     tagline: 'Para el taller que arranca a ordenarse: reparaciones, clientes e inventario.',
     features: [
       'Hasta 3 técnicos (incluido el administrador)',
@@ -190,6 +192,8 @@ export const plans = [
     name: 'Pro',
     price: 99900,
     priceUsd: 30,
+    priceAnnual: 999000,
+    priceUsdAnnual: 300,
     tagline: 'Para el taller con equipo: controla tu stock, tus proveedores y lo que ganas.',
     features: [
       'Hasta 8 técnicos (incluido el administrador)',
