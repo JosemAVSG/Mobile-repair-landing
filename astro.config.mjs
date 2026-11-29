@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 // URL pública de la landing (ej: https://fixtra.jglabs.tech). Habilita sitemap,
@@ -10,7 +11,7 @@ const site = process.env.SITE_URL || undefined;
 // https://astro.build/config
 export default defineConfig({
   site,
-  integrations: site ? [sitemap({ filter: (page) => !page.includes('/promotores') })] : [],
+  integrations: [react(), ...(site ? [sitemap({ filter: (page) => !page.includes('/promotores') })] : [])],
   vite: {
     plugins: [tailwindcss()]
   }
