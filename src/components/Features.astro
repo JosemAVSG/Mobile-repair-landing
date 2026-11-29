@@ -65,9 +65,12 @@ const doneUntil = 2; // ejemplo de la página pública: equipo "En reparación"
       {
         rest.map((f) => (
           <article class="rounded-lg border border-border bg-surface p-6 transition-colors duration-[120ms] lg:col-span-2 [@media(pointer:fine)]:hover:border-ink">
-            <span class="text-kapton-ink">
-              <Icon name={f.icon as any} />
-            </span>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-kapton-ink">
+                <Icon name={f.icon as any} />
+              </span>
+              {'tag' in f && f.tag && <span class="label-mono rounded-sm border border-warning px-2 py-0.5 text-warning">{f.tag}</span>}
+            </div>
             <h3 class="mt-5 text-lg font-bold">{f.title}</h3>
             <p class="mt-2 leading-relaxed text-muted">{f.text}</p>
           </article>
