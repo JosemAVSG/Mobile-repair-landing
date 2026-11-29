@@ -16,10 +16,10 @@ import Icon from './Icon.astro';
     <div class="border-t-2 border-ink lg:col-span-8">
       {
         faqs.map((f) => (
-          <details class="group border-b border-border">
+          <details class="faq-item group border-b border-border">
             <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 font-semibold [&::-webkit-details-marker]:hidden">
               {f.q}
-              <span class="shrink-0 text-kapton-ink transition-transform duration-[120ms] group-open:rotate-45">
+              <span class="shrink-0 text-kapton-ink transition-transform duration-300 ease-out group-open:rotate-45">
                 <Icon name="Plus" class="size-5" />
               </span>
             </summary>

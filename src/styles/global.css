@@ -92,3 +92,92 @@
     transform: none;
   }
 }
+
+/* Flujo: línea y pasos aparecen a medida que se hace scroll.
+   Sin soporte de animation-timeline o con reduced-motion, queda estático / con el reveal por IntersectionObserver. */
+.scroll-steps::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: var(--color-ink);
+  transform-origin: top;
+}
+@media (min-width: 64rem) {
+  .scroll-steps::before {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: 1px;
+    transform-origin: left;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .js .scroll-steps [data-reveal] {
+      transition: none;
+      animation: step-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 5%) entry calc(45% + var(--i, 0) * 5%);
+    }
+    .js .scroll-steps::before {
+      animation: line-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+    @keyframes step-in {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes line-draw {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 64rem) {
+      .js .scroll-steps::before {
+        animation-name: line-draw-x;
+      }
+      @keyframes line-draw-x {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+}
+
+/* FAQ: apertura suave de <details> (altura + fade). Sin soporte, abre de golpe como antes. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 300ms var(--ease-out),
+        opacity 220ms ease,
+        content-visibility 300ms allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
