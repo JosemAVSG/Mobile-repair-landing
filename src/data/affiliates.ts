@@ -48,7 +48,7 @@ export const affiliateFaqs = [
     a: 'Una vez al mes. En Colombia en pesos y fuera de Colombia en USDT. Se define un mínimo acumulado para retirar.',
   },
   {
-    q: '¿Soy socio de Fixtra?',
+    q: '¿Soy socio de Fixtri?',
     a: 'No. Eres un aliado comercial que gana una comisión por referidos, sin relación laboral ni societaria.',
   },
 ];

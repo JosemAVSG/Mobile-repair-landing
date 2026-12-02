@@ -34,7 +34,7 @@ export const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
   },
 ];
 
-export const CAROUSEL_LABEL = 'Módulos de Fixtra';
+export const CAROUSEL_LABEL = 'Módulos de Fixtri';
 
 export const CURRENCY_OPTIONS = [
   { value: 'cop', label: 'COP · pesos' },

@@ -1,6 +1,6 @@
-# Fixtra · Landing
+# Fixtri · Landing
 
-Landing page de **Fixtra**, software para talleres de servicio técnico de celulares, computadores, consolas y tablets.
+Landing page de **Fixtri**, software para talleres de servicio técnico de celulares, computadores, consolas y tablets.
 
 ## Stack
 
