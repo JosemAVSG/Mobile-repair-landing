@@ -40,7 +40,7 @@ Rama: usuario existente → "Ingresar" en nav → `https://repair.jglabs.tech/lo
 ## Componentes
 
 ### 1. Nav
-- **Contenido:** logo (ícono `wrench` en cuadrado kapton radio md + "Fixtra" en Archivo 700),
+- **Contenido:** logo (logo horizontal Fixtri del kit de marca (versión blanca sobre grafito, clara sobre bench)),
   links ancla: Funciones · Cómo funciona · Preguntas (3, ≤ 5), "Ingresar" (texto), "Pedir demo" (botón kapton).
 - **Estados:** sobre hero = fondo graphite, texto on-dark. Al pasar el hero = bench/95 con borde inferior
   `border` (IntersectionObserver sobre el hero; sin JS → queda graphite, sigue legible).
@@ -49,7 +49,7 @@ Rama: usuario existente → "Ingresar" en nav → `https://repair.jglabs.tech/lo
 
 ### 2. Hero + Ticket (SIGNATURE)
 - **Izquierda (7 col):** label mono "SOFTWARE PARA SERVICIO TÉCNICO" en cinta kapton (texto ink).
-  H1 Archivo expandida 800: **"Cada equipo en tu mostrador, ubicado y con su cliente al tanto."**
+  H1 Space Grotesk 700: **"Cada equipo en tu mostrador, ubicado y con su cliente al tanto."**
   Bajada Plex 1.125rem on-dark-muted: "Órdenes, seguimiento por QR, repuestos, técnicos y facturación para talleres de celulares, computadores y consolas."
   CTAs: "Pedir demo" (kapton, primario) + "Ver cómo funciona" (borde on-dark-muted, secundario, ancla #como-funciona).
 - **Derecha (5 col): escena del ticket.**
@@ -88,12 +88,12 @@ Rama: usuario existente → "Ingresar" en nav → `https://repair.jglabs.tech/lo
 
 ### 3. Frentes de trabajo (stat strip)
 - 4 celdas regladas (bordes 1px graphite-elevated) en una fila: Celulares (`smartphone`), Computadores (`laptop`), Consolas (`gamepad-2`), Tablets (`tablet`).
-  Cada celda: ícono 28px kapton + nombre Archivo 700 on-dark + una línea mono on-dark-muted con ejemplos de marcas/modelos genéricos ("iPhone, Samsung, Xiaomi", "Notebooks y PC de escritorio", "PlayStation, Xbox, Nintendo Switch", "iPad y Android").
+  Cada celda: ícono 28px kapton + nombre Space Grotesk 700 on-dark + una línea mono on-dark-muted con ejemplos de marcas/modelos genéricos ("iPhone, Samsung, Xiaomi", "Notebooks y PC de escritorio", "PlayStation, Xbox, Nintendo Switch", "iPad y Android").
 - Mobile: 2×2. Sin interacción.
 
 ### 4. Antes / Después (matriz)
 - H2: **"Lo que cambia en el mostrador."**
-- Tabla real (`<table>`, `<caption class="sr-only">`) con 3 columnas: Situación · Sin sistema · Con Fixtra. 5 filas:
+- Tabla real (`<table>`, `<caption class="sr-only">`) con 3 columnas: Situación · Sin sistema · Con Fixtri. 5 filas:
   1. El cliente pregunta por su equipo · Te llama o te escribe varias veces · Escanea el QR del ticket y lo ve solo
   2. Buscar un equipo · Revisar el cuaderno y los estantes · Buscar por orden, cliente o modelo
   3. Saber si hay un repuesto · Ir a mirar la caja · Stock al día con alerta de faltantes
@@ -117,7 +117,7 @@ Rama: usuario existente → "Ingresar" en nav → `https://repair.jglabs.tech/lo
 
 ### 6. Flujo (5 pasos, secuencia real → numeración permitida)
 - H2: **"De la recepción a la entrega."**
-- Línea horizontal 1px ink con 5 nodos (cuadrado 12px kapton, radio sm). Bajo cada nodo: número mono "01".."05", título Archivo 700, texto Plex muted.
+- Línea horizontal 1px ink con 5 nodos (cuadrado 12px kapton, radio sm). Bajo cada nodo: número mono "01".."05", título Space Grotesk 700, texto Plex muted.
   1. Recibes el equipo · Creas la orden con marca, modelo, falla y cliente.
   2. Entregas el ticket · El cliente se lleva su QR.
   3. Diagnosticas y reparas · El técnico actualiza el estado y descuenta repuestos.
@@ -142,13 +142,13 @@ Rama: usuario existente → "Ingresar" en nav → `https://repair.jglabs.tech/lo
 - `summary`: Plex 600 ink, ícono `plus` que rota 45° (120ms). Foco visible en `summary`.
 
 ### 9. CTA (drenched kapton)
-- Fondo kapton full-bleed, texto ink. H2 Archivo 800: **"Tu próximo equipo, ya con ticket y QR."**
+- Fondo kapton full-bleed, texto ink. H2 Space Grotesk 700: **"Tu próximo equipo, ya con ticket y QR."**
   Bajada: "Te mostramos el sistema funcionando con un taller real."
 - Botones: "Pedir demo" (fondo ink, texto on-dark, primario) → `mailto:` desde `site.ts` · "Escribir por WhatsApp" (borde ink) → `https://wa.me/<num>` SOLO si `site.whatsapp` tiene valor; si está vacío, el botón no se renderiza.
 - Patrón decorativo: una franja de cinta diagonal tenue (ink 6% opacidad) es la ÚNICA decoración. Opcional.
 
 ### 10. Footer
-- graphite, on-dark-muted. "© {año} Fixtra · JG Labs" · links: Aplicación, Contacto. Bordes regladores arriba.
+- graphite, on-dark-muted. "© {año} Fixtri · JG Labs" · links: Aplicación, Contacto. Bordes regladores arriba.
 
 ---
 

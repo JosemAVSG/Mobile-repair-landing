@@ -1,17 +1,17 @@
 // Datos centralizados de la landing. Cambia acá nombre, links y contacto.
 export const site = {
-  name: 'Fixtra',
+  name: 'Fixtri',
   brand: 'JG Labs',
-  title: 'Fixtra | Software para servicio técnico',
+  title: 'Fixtri | Software para servicio técnico',
   description:
     'Órdenes, seguimiento por QR, repuestos, técnicos y facturación para talleres de celulares, computadores y consolas.',
   appUrl: 'https://repair.jglabs.tech',
   loginUrl: 'https://repair.jglabs.tech/login',
   signupUrl: 'https://repair.jglabs.tech/registro',
   // URL absoluta del aviso de privacidad. La app (otro dominio) la usa para enlazar.
-  privacyUrl: 'https://fixtra.jglabs.tech/privacidad',
+  privacyUrl: 'https://fixtri.jglabs.tech/privacidad',
   trialDays: 7,
-  contactEmail: 'jmgg.95n@gmail.com',
+  contactEmail: 'soporte.fixtri@gmail.com',
   // Número en formato internacional sin "+" (ej: 573001234567). Vacío = no se muestra el botón.
   whatsapp: '573114390119',
   ctaLabel: 'Pedir demo',

@@ -1,5 +1,5 @@
 ---
-project: Fixtra (landing)
+project: Fixtri (landing)
 register: brand
 aesthetic_direction: industrial / signage, con base technical / utilitarian
 color_strategy: restrained
@@ -15,7 +15,7 @@ visual_density: 5
 
 ## Marca
 
-- Producto: **Fixtra** (plataforma). "Taller de Reparaciones" es solo el taller de ejemplo dentro del ticket.
+- Producto: **Fixtri** (plataforma). "Taller de Reparaciones" es solo el taller de ejemplo dentro del ticket.
 - Respaldo opcional: "un producto de JG Labs". El dominio es infraestructura, no marca.
 
 ## Design Read
@@ -46,7 +46,7 @@ Neutros teñidos hacia azul acero (hue 250–255). Distribución 60-30-10: 60% `
 |------|-------|-----|-----|
 | bench (background) | oklch(0.965 0.006 250) | #f0f4f7 | fondo de página claro |
 | surface | oklch(0.995 0.003 250) | #fcfeff | ticket, filas, bloques |
-| graphite (dark bg) | oklch(0.215 0.012 255) | #161a1f | hero y CTA oscuros |
+| graphite (dark bg) | #161A20 | #161A20 | hero y CTA oscuros |
 | graphite-elevated | oklch(0.28 0.014 255) | #242930 | ranura impresora, celdas sobre grafito |
 | ink (text) | oklch(0.22 0.015 255) | #161b22 | texto principal sobre claro |
 | muted | oklch(0.47 0.018 255) | #545c65 | texto secundario |
@@ -54,7 +54,7 @@ Neutros teñidos hacia azul acero (hue 250–255). Distribución 60-30-10: 60% `
 | border | oklch(0.88 0.008 250) | #d4d8dd | reglas, divisores |
 | on-dark | oklch(0.96 0.006 250) | #eff2f6 | texto sobre grafito |
 | on-dark-muted | oklch(0.74 0.014 255) | #a5abb4 | texto secundario sobre grafito |
-| **kapton (accent, único)** | oklch(0.79 0.155 72) | #f7a830 | fills: botón primario, cinta, sello. Texto encima SIEMPRE `ink` |
+| **kapton (accent, único)** | #F7A82F | #F7A82F | fills: botón primario, cinta, sello. Texto encima SIEMPRE `ink` |
 | kapton-ink | oklch(0.52 0.12 62) | #995600 | el accent cuando debe ser TEXTO sobre claro |
 | success | oklch(0.55 0.13 150) | #298646 | estado "Lista para retiro" / "Pagado" |
 | warning | oklch(0.56 0.13 72) | #a26900 | estado "En reparación", stock bajo |
@@ -73,11 +73,11 @@ Prohibido: degradados violeta/azul, texto con degradado, el azul #2563eb anterio
 
 | role | family | use | notes |
 |------|--------|-----|-------|
-| display | **Archivo** (eje wdth 112–125, peso 700–800) | H1, H2, números grandes | expandida = cartelería de taller; tracking −0.02em ≥ 40px; `text-wrap: balance` |
+| display | **Space Grotesk** (700) | H1, H2, números grandes | expandida = cartelería de taller; tracking −0.02em ≥ 40px; `text-wrap: balance` |
 | body | **IBM Plex Sans** 400/500/600 | párrafos, UI | measure 60–70ch |
 | utility | **IBM Plex Mono** 400/500 | ticket, chips de etiqueta, datos, labels de sección | MAYÚSCULAS + tracking 0.06em en labels |
 
-Eje de contraste: ancho (Archivo expandida vs Plex normal) + mono para datos. Google Fonts, `display=swap`.
+Eje de contraste: ancho (Space Grotesk vs Inter) + mono para datos. Autoalojadas desde `public/fonts` (TTF del kit de marca), `display=swap`.
 
 Escala (rem): 0.75 · 0.875 · 1 · 1.125 · 1.375 · 1.75 · 2.25 · 3 · 4 (hero desktop) · mobile H1 2.5.
 

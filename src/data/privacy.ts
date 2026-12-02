@@ -1,4 +1,4 @@
-// Contenido del Aviso de Privacidad de Fixtra.
+// Contenido del Aviso de Privacidad de Fixtri.
 //
 // NOTA PARA REVISIÓN LEGAL (no se renderiza):
 // - Verificar los plazos de conservación de logs de seguridad y 2FA contra la
@@ -26,9 +26,9 @@ export interface PrivacySection {
 
 export const privacyMeta = {
   responsable: 'JG Labs',
-  producto: 'Fixtra',
+  producto: 'Fixtri',
   fecha: '21 de octubre de 2026',
-  email: 'jmgg.95n@gmail.com',
+  email: 'soporte.fixtri@gmail.com',
 };
 
 /** Roles que JG Labs actúa respecto de cada tipo de dato. */
@@ -54,11 +54,11 @@ export const privacySections: PrivacySection[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'JG Labs opera Fixtra, el sistema de gestión para talleres de reparación de celulares, computadores y consolas. Este aviso explica qué datos tratamos, con qué propósito, con quién los compartimos y cómo puedes ejercer tus derechos.',
+        text: 'JG Labs opera Fixtri, el sistema de gestión para talleres de reparación de celulares, computadores y consolas. Este aviso explica qué datos tratamos, con qué propósito, con quién los compartimos y cómo puedes ejercer tus derechos.',
       },
       {
         kind: 'p',
-        text: 'Lo primero que hay que entender es que en Fixtra hay dos partes y dos roles distintos, y el aviso debe leerlos con claridad:',
+        text: 'Lo primero que hay que entender es que en Fixtri hay dos partes y dos roles distintos, y el aviso debe leerlos con claridad:',
       },
       { kind: 'ul', items: [
         'El taller es el responsable del tratamiento de los datos de sus clientes: decide para qué los usa, cómo los comunica y cuánto tiempo los conserva.',
@@ -66,11 +66,11 @@ export const privacySections: PrivacySection[] = [
       ] },
       {
         kind: 'p',
-        text: 'Cuando un taller crea una orden con el nombre y el teléfono de su cliente, ese cliente es titular de esos datos y el taller es su responsable. JG Labs interviene como encargado. Cuando un usuario del taller se registra en Fixtra, ese usuario es titular de sus datos y JG Labs es el responsable.',
+        text: 'Cuando un taller crea una orden con el nombre y el teléfono de su cliente, ese cliente es titular de esos datos y el taller es su responsable. JG Labs interviene como encargado. Cuando un usuario del taller se registra en Fixtri, ese usuario es titular de sus datos y JG Labs es el responsable.',
       },
       {
         kind: 'note',
-        text: 'Para cualquier consulta sobre este aviso o sobre tus datos, escríbenos a jmgg.95n@gmail.com.',
+        text: 'Para cualquier consulta sobre este aviso o sobre tus datos, escríbenos a soporte.fixtri@gmail.com.',
       },
     ],
   },
@@ -80,7 +80,7 @@ export const privacySections: PrivacySection[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'Estos datos son de los talleres que usan Fixtra y de las personas que los usan:',
+        text: 'Estos datos son de los talleres que usan Fixtri y de las personas que los usan:',
       },
       {
         kind: 'table',
@@ -117,7 +117,7 @@ export const privacySections: PrivacySection[] = [
             'Mientras el vínculo esté activo y por 5 años más, como soporte contable',
           ],
           [
-            'Solicitudes de soporte y comunicaciones con el equipo de Fixtra',
+            'Solicitudes de soporte y comunicaciones con el equipo de Fixtri',
             'Atender consultas, resolver incidencias y mejorar el producto',
             '2 años desde la última comunicación',
           ],
@@ -199,18 +199,18 @@ export const privacySections: PrivacySection[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'Solo compartimos datos con los proveedores que hacen posible que Fixtra funcione. Cada uno recibe solo lo que necesita y actúa por cuenta de JG Labs o del taller:',
+        text: 'Solo compartimos datos con los proveedores que hacen posible que Fixtri funcione. Cada uno recibe solo lo que necesita y actúa por cuenta de JG Labs o del taller:',
       },
       {
         kind: 'table',
         head: ['Proveedor', 'Qué hace con los datos'],
         rows: [
-          ['Render', 'Aloja la API de Fixtra: es donde se procesan las órdenes, las cuentas y los pagos.'],
-          ['Vercel', 'Aloja la aplicación web desde la que se usa Fixtra.'],
+          ['Render', 'Aloja la API de Fixtri: es donde se procesan las órdenes, las cuentas y los pagos.'],
+          ['Vercel', 'Aloja la aplicación web desde la que se usa Fixtri.'],
           ['Cloudflare R2', 'Guarda los archivos subidos: fotos de la reparación, esquemasáticos y comprobantes de pago.'],
           ['Cloudinary', 'Guarda y sirve las imágenes de la reparación.'],
           ['Resend', 'Envía los correos transaccionales de la plataforma (recuperación de contraseña, avisos de orden, notificaciones).'],
-          ['Wompi', 'Procesa los pagos con tarjeta. Los datos de la tarjeta se tokenizan en tu navegador y Fixtra nunca almacena el número completo de la tarjeta.'],
+          ['Wompi', 'Procesa los pagos con tarjeta. Los datos de la tarjeta se tokenizan en tu navegador y Fixtri nunca almacena el número completo de la tarjeta.'],
         ],
       },
       {
@@ -241,7 +241,7 @@ export const privacySections: PrivacySection[] = [
       },
       {
         kind: 'p',
-        text: 'Para ejercerlos, escríbenos a jmgg.95n@gmail.com o comunícate con el taller que registró tus datos. Responderemos dentro de los plazos previstos por la ley. Si no obtienes respuesta o si no quedas conforme, puedes presentar una queja o reclamación ante la Superintendencia de Industria y Comercio, autoridad de protección de datos personales en Colombia.',
+        text: 'Para ejercerlos, escríbenos a soporte.fixtri@gmail.com o comunícate con el taller que registró tus datos. Responderemos dentro de los plazos previstos por la ley. Si no obtienes respuesta o si no quedas conforme, puedes presentar una queja o reclamación ante la Superintendencia de Industria y Comercio, autoridad de protección de datos personales en Colombia.',
       },
       {
         kind: 'p',
@@ -285,7 +285,7 @@ export const privacySections: PrivacySection[] = [
     blocks: [
       {
         kind: 'p',
-        text: 'Los datos de los niños y adolescentes son sensibles por ley y requieren autorización expresa de su representante legal. Fixtra no verifica la edad de los clientes que registran los talleres, por lo que es responsabilidad del taller identificar cuándo el titular es un menor de edad y obtener la autorización de su representante legal antes de registrar sus datos.',
+        text: 'Los datos de los niños y adolescentes son sensibles por ley y requieren autorización expresa de su representante legal. Fixtri no verifica la edad de los clientes que registran los talleres, por lo que es responsabilidad del taller identificar cuándo el titular es un menor de edad y obtener la autorización de su representante legal antes de registrar sus datos.',
       },
     ],
   },
@@ -299,7 +299,7 @@ export const privacySections: PrivacySection[] = [
       },
       {
         kind: 'note',
-        text: 'Autorizo al taller a tratar la imagen de mi comprobante de pago y los datos del pago que transcriba (monto, fecha y referencia o nombre del remitente), con la única finalidad de verificar y conciliar este pago. Entiendo que el comprobante no constituye por sí solo una aprobación del pago, que el taller decide si el pago fue recibido, y que la imagen del comprobante se eliminará 90 días después de la resolución del pago, o 15 días después si el pago queda pendiente de revisión. Los datos del pago se conservarán por 5 años como soporte contable. Puedo solicitar la eliminación de la imagen y la información sobre el tratamiento de mis datos en jmgg.95n@gmail.com.',
+        text: 'Autorizo al taller a tratar la imagen de mi comprobante de pago y los datos del pago que transcriba (monto, fecha y referencia o nombre del remitente), con la única finalidad de verificar y conciliar este pago. Entiendo que el comprobante no constituye por sí solo una aprobación del pago, que el taller decide si el pago fue recibido, y que la imagen del comprobante se eliminará 90 días después de la resolución del pago, o 15 días después si el pago queda pendiente de revisión. Los datos del pago se conservarán por 5 años como soporte contable. Puedo solicitar la eliminación de la imagen y la información sobre el tratamiento de mis datos en soporte.fixtri@gmail.com.',
       },
     ],
   },
