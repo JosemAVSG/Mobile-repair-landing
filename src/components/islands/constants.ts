@@ -18,7 +18,7 @@ export const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
       { label: 'Anticipos', basico: true, pro: true },
       { label: 'Métodos de cobro', basico: true, pro: true },
       { label: 'Comprobantes de pago', basico: true, pro: true },
-      { label: 'Wompi propio del taller', basico: true, pro: true },
+      { label: 'Wompi propio del taller (cobro en línea)', basico: false, pro: true },
       { label: 'Branding de tu taller (logo y color)', basico: true, pro: true },
     ],
   },
