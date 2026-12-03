@@ -164,7 +164,7 @@ export const faqs = [
   },
   {
     q: '¿Qué diferencia hay entre Básico y Pro?',
-    a: 'Ambos incluyen órdenes, QR, clientes, inventario, anticipos, métodos de cobro y comprobantes. Pro suma hasta 8 técnicos, dashboard completo con ingresos y ganancia, alertas de stock, reposición con pedidos por WhatsApp y esquemáticos por modelo.',
+    a: 'Ambos incluyen órdenes, QR, clientes, inventario, anticipos, métodos de cobro manuales y comprobantes. Pro suma el cobro en línea con tu propia cuenta Wompi, hasta 8 técnicos, dashboard completo con ingresos y ganancia, alertas de stock, reposición con pedidos por WhatsApp y esquemáticos por modelo.',
   },
 ];
 
@@ -182,7 +182,7 @@ export const plans = [
     features: [
       'Hasta 3 técnicos (incluido el administrador)',
       'Reparaciones, clientes e inventario',
-      'Anticipos, métodos de cobro y comprobantes de pago',
+      'Anticipos, cobros manuales (efectivo, transferencia) y comprobantes de pago',
       'Dashboard esencial',
     ],
     highlighted: false,
@@ -198,6 +198,7 @@ export const plans = [
     features: [
       'Hasta 8 técnicos (incluido el administrador)',
       'Todo lo del plan Básico',
+      'Cobro en línea con tu propia cuenta Wompi',
       'Dashboard completo: ingresos, costos y ganancia',
       'Alertas de stock',
       'Reposición con pedido a proveedores por WhatsApp',
