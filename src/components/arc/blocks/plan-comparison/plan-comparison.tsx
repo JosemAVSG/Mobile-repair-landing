@@ -9,7 +9,7 @@ import { motionTokens } from "../../lib/motion-tokens";
 import { COMPARISON_GROUPS } from "@/components/islands/constants";
 import { CURRENCY_OPTIONS } from "@/components/islands/constants";
 import type { Billing, CellValue, PlanComparisonProps, PlanSummary } from "@/components/islands/types";
-import { freeMonthsLabel, yearlyPrice } from "@/lib/billing";
+import { ANNUAL_MONTHS_CHARGED, freeMonthsLabel, MONTHS_PER_YEAR, yearlyPrice } from "@/lib/billing";
 import { CURRENCY_KEY, detectCurrency, type Currency } from "@/lib/geo";
 import styles from "./plan-comparison.module.css";
 
@@ -69,6 +69,10 @@ function Price({ plan, billing, currency }: { plan: PlanSummary; billing: Billin
   const monthly = isUsd ? plan.priceUsd : plan.price;
   const y = yearlyPrice(monthly, currency, isUsd ? plan.priceUsdAnnual : plan.priceAnnual);
 
+  // Saving computed from the catalog: twelve monthly payments minus the annual price.
+  const fullYear = monthly * MONTHS_PER_YEAR;
+  const saving = Math.max(0, fullYear - y.total);
+
   return (
     <div className={styles.price}>
       <span className={styles.priceValue} aria-live="polite" aria-atomic="true">{format(yearly ? y.total : monthly)}</span>
@@ -76,7 +80,7 @@ function Price({ plan, billing, currency }: { plan: PlanSummary; billing: Billin
       <small className={styles.priceNote}>
         {yearly ? (
           <>
-            Equivale a {format(y.perMonth)} / mes{" · "}
+            12 × {format(monthly)} = {format(fullYear)}. Pagas {format(y.total)} y ahorras {format(saving)}{" · "}
             <strong>{freeMonthsLabel()}</strong>
           </>
         ) : (
@@ -215,7 +219,7 @@ export function PlanComparison({ plans, signupUrl }: PlanComparisonProps) {
       <div className={styles.footer}>
         <span>
           {billing === "yearly"
-            ? `Pago anual: pagas 10 meses y usas 12 (${freeMonthsLabel()}). Precios por taller.`
+            ? `Pago anual: lo pagas una vez al año y equivale a ${ANNUAL_MONTHS_CHARGED} meses de los ${MONTHS_PER_YEAR} que usas (${freeMonthsLabel()}). Precios por taller.`
             : "Precios por taller, cobro mensual."}
         </span>
       </div>

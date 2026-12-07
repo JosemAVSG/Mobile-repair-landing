@@ -1,5 +1,4 @@
 import { useRef, useState, type ComponentType } from 'react';
-import BoardIllustration from './illustrations/BoardIllustration';
 import ReceiptIllustration from './illustrations/ReceiptIllustration';
 import { IMAGE_BASE_PATH, MEDIA_FIT_CLASS, VIEWER_OPEN_PREFIX } from './constants';
 import MediaViewer from './MediaViewer';
@@ -8,7 +7,6 @@ import type { IllustrationId, SlideMedia as Media } from './types';
 
 const ILLUSTRATIONS: Record<IllustrationId, ComponentType> = {
   receipt: ReceiptIllustration,
-  board: BoardIllustration,
 };
 
 export default function SlideMedia({ media, title }: { media: Media; title: string }) {

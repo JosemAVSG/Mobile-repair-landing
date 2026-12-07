@@ -122,7 +122,6 @@ export const modules = [
     icon: 'MessageCircle', title: 'Reposición por WhatsApp', text: 'Arma el pedido de repuestos y envíalo a tus proveedores por WhatsApp.', plan: 'pro',
     media: { kind: 'image', fit: 'cover', name: 'reposicion-whatsapp', width: 800, height: 691, alt: 'Ventana Reponer inventario: cuatro repuestos bajo su mínimo con la cantidad a pedir y el botón Enviar por WhatsApp al proveedor. Datos de ejemplo.' },
   },
-  { icon: 'CircuitBoard', title: 'Esquemáticos por modelo', text: 'Guarda esquemáticos y boardview por modelo y ábrelos desde la orden.', plan: 'pro', media: { kind: 'illustration', id: 'board' } },
   {
     icon: 'ChartLine', title: 'Dashboard completo', text: 'Ingresos por entrega, costo de repuestos, ganancia y margen del período, en un solo vistazo.', plan: 'pro',
     media: { kind: 'image', fit: 'contain', name: 'dashboard-completo', width: 1200, height: 461, alt: 'Dashboard con tres tarjetas grandes: ganancia con 60% de margen, ingresos por entrega y costo de repuestos, más cuatro contadores de reparaciones y clientes. Datos de ejemplo.' },
@@ -164,7 +163,7 @@ export const faqs = [
   },
   {
     q: '¿Qué diferencia hay entre Básico y Pro?',
-    a: 'Ambos incluyen órdenes, QR, clientes, inventario, anticipos, métodos de cobro manuales y comprobantes. Pro suma el cobro en línea con tu propia cuenta Wompi, hasta 8 técnicos, dashboard completo con ingresos y ganancia, alertas de stock, reposición con pedidos por WhatsApp y esquemáticos por modelo.',
+    a: 'Ambos incluyen órdenes, QR, clientes, inventario, anticipos, métodos de cobro manuales y comprobantes. Pro suma el cobro en línea con tu propia cuenta Wompi, hasta 8 técnicos, dashboard completo con ingresos y ganancia, alertas de stock y reposición con pedidos por WhatsApp.',
   },
 ];
 
@@ -194,15 +193,14 @@ export const plans = [
     priceUsd: 30,
     priceAnnual: 999000,
     priceUsdAnnual: 300,
-    tagline: 'Para el taller con equipo: controla tu stock, tus proveedores y lo que ganas.',
+    tagline: 'Para el taller que quiere saber cuánto gana, no solo cuánto factura.',
     features: [
       'Hasta 8 técnicos (incluido el administrador)',
       'Todo lo del plan Básico',
-      'Cobro en línea con tu propia cuenta Wompi',
-      'Dashboard completo: ingresos, costos y ganancia',
-      'Alertas de stock',
-      'Reposición con pedido a proveedores por WhatsApp',
-      'Esquemáticos y boardview por modelo',
+      'Sabe cuánto ganas por reparación: ingresos, costo de repuestos y margen',
+      'Nunca pierdas una reparación por quedarte sin repuesto: alertas de stock bajo',
+      'Pide al proveedor en un clic, por WhatsApp',
+      'Cobra al aprobar el presupuesto, antes de entregar, con tu propia cuenta Wompi',
     ],
     highlighted: true,
   },

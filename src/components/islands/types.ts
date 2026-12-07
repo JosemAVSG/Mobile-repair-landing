@@ -47,7 +47,7 @@ export interface PlanComparisonProps {
   signupUrl: string;
 }
 
-export type IllustrationId = 'receipt' | 'board';
+export type IllustrationId = 'receipt';
 
 /** Short muted clip: files live at public/videos/<name>.{webm,mp4,jpg}. */
 export type MediaFit = 'cover' | 'contain';
