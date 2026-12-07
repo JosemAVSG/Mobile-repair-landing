@@ -198,7 +198,7 @@ export const plans = [
       'Hasta 8 técnicos (incluido el administrador)',
       'Todo lo del plan Básico',
       'Sabe cuánto ganas por reparación: ingresos, costo de repuestos y margen',
-      'Nunca pierdas una reparación por quedarte sin repuesto: alertas de stock bajo',
+      'Controla tu inventario de repuestos con alertas de stock bajo',
       'Pide al proveedor en un clic, por WhatsApp',
       'Cobra al aprobar el presupuesto, antes de entregar, con tu propia cuenta Wompi',
     ],
