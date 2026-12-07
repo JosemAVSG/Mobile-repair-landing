@@ -18,7 +18,7 @@ export const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
       { label: 'Anticipos', basico: true, pro: true },
       { label: 'Métodos de cobro', basico: true, pro: true },
       { label: 'Comprobantes de pago', basico: true, pro: true },
-      { label: 'Wompi propio del taller (cobro en línea)', basico: false, pro: true },
+      { label: 'Cobra al aprobar el presupuesto con tu propia cuenta Wompi', basico: false, pro: true },
       { label: 'Branding de tu taller (logo y color)', basico: true, pro: true },
     ],
   },
@@ -26,9 +26,9 @@ export const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
     title: 'Control y crecimiento',
     rows: [
       { label: 'Dashboard esencial', basico: true, pro: true },
-      { label: 'Dashboard completo: ingresos, costos y ganancia', basico: false, pro: true },
-      { label: 'Alertas de stock bajo', basico: false, pro: true },
-      { label: 'Reposición: pedido a proveedores por WhatsApp', basico: false, pro: true },
+      { label: 'Sabe cuánto ganas por reparación (ingresos, costo de repuestos y margen)', basico: false, pro: true },
+      { label: 'Alertas de stock bajo: no pierdas una reparación por quedarte sin repuesto', basico: false, pro: true },
+      { label: 'Pide al proveedor por WhatsApp en un clic', basico: false, pro: true },
     ],
   },
 ];
