@@ -27,7 +27,7 @@ export const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
     rows: [
       { label: 'Dashboard esencial', basico: true, pro: true },
       { label: 'Sabe cuánto ganas por reparación (ingresos, costo de repuestos y margen)', basico: false, pro: true },
-      { label: 'Alertas de stock bajo: no pierdas una reparación por quedarte sin repuesto', basico: false, pro: true },
+      { label: 'Alertas de stock bajo', basico: false, pro: true },
       { label: 'Pide al proveedor por WhatsApp en un clic', basico: false, pro: true },
     ],
   },
