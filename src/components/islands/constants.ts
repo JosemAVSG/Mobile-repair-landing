@@ -29,7 +29,6 @@ export const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
       { label: 'Dashboard completo: ingresos, costos y ganancia', basico: false, pro: true },
       { label: 'Alertas de stock bajo', basico: false, pro: true },
       { label: 'Reposición: pedido a proveedores por WhatsApp', basico: false, pro: true },
-      { label: 'Esquemáticos y boardview por modelo', basico: false, pro: true },
     ],
   },
 ];
@@ -59,9 +58,4 @@ export const RECEIPT_ILLUSTRATION = {
   caption: 'Comprobante recibido',
   approve: 'Aprobar',
   reject: 'Rechazar',
-};
-
-export const BOARD_ILLUSTRATION = {
-  label: 'Ilustración: esquema simplificado de una placa electrónica con chips y pistas.',
-  model: 'MODELO',
 };
