@@ -1,5 +1,5 @@
 // Reglas del programa de promotores. Un solo lugar para ajustar porcentajes, niveles y textos.
-// Mientras el programa esté en piloto cerrado, la página /promotores no se enlaza ni se indexa.
+// La página /promotores se enlaza desde la home (sección y pie de página); sigue sin indexarse (noindex).
 
 export interface Tier {
   /** Talleres activos referidos desde los que aplica el nivel. */
