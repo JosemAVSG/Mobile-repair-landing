@@ -207,7 +207,7 @@ export const privacySections: PrivacySection[] = [
         rows: [
           ['Render', 'Aloja la API de Fixtri: es donde se procesan las órdenes, las cuentas y los pagos.'],
           ['Vercel', 'Aloja la aplicación web desde la que se usa Fixtri.'],
-          ['Cloudflare R2', 'Guarda los archivos subidos: fotos de la reparación, esquemasáticos y comprobantes de pago.'],
+          ['Cloudflare R2', 'Guarda los archivos subidos: fotos de la reparación y comprobantes de pago.'],
           ['Cloudinary', 'Guarda y sirve las imágenes de la reparación.'],
           ['Resend', 'Envía los correos transaccionales de la plataforma (recuperación de contraseña, avisos de orden, notificaciones).'],
           ['Wompi', 'Procesa los pagos con tarjeta. Los datos de la tarjeta se tokenizan en tu navegador y Fixtri nunca almacena el número completo de la tarjeta.'],
