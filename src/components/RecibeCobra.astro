@@ -1,0 +1,122 @@
+---
+import { Picture } from 'astro:assets';
+import { site } from '../data/site';
+import foto from '../assets/taller/tecnico-reparando.png';
+---
+
+<section id="recibe-cobra" data-rc aria-labelledby="recibe-cobra-titulo" class="rc relative isolate overflow-hidden bg-graphite ">
+  <Picture
+    src={foto}
+    alt="Técnico de un taller de reparación con delantal oscuro arregla un celular sobre su banco de trabajo, bajo una luz cálida; al fondo, un cliente espera con su teléfono en la mano."
+    widths={[640, 960, 1280, 1920, 2400]}
+    sizes="100vw"
+    formats={['avif', 'webp']}
+    fallbackFormat="webp"
+    pictureAttributes={{ class: 'absolute inset-0 -z-20 block h-full w-full' }}
+    loading="lazy"
+    class="rc-foto absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+  <div class="rc-scrim absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <h2 id="recibe-cobra-titulo" class="sr-only">Recibe el equipo y cobra la reparación</h2>
+
+  <div class="rc-inner relative flex min-h-[44rem] flex-col justify-between sm:min-h-[48rem] lg:min-h-0 lg:aspect-[16/9]">
+    <p class="rc-word rc-word-a font-display" aria-hidden="true" data-rc-word>{[...'Recibe.'].map((l) => <span data-rc-l>{l}</span>)}</p>
+
+    <div class="rc-copy px-4 pb-6 sm:px-6 lg:absolute lg:bottom-[9vw] lg:left-[4vw] lg:max-w-sm lg:p-0">
+      <p class="text-lg font-medium leading-snug">
+        Reparación, QR y presupuesto aprobado desde el celular del cliente.
+      </p>
+      <a
+        href={site.signupUrl}
+        data-signup-plan="pro"
+        class="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-kapton px-6 font-semibold text-ink transition-[filter] duration-[120ms] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        Empezar prueba gratis de {site.trialDays} días
+      </a>
+    </div>
+
+    <p class="rc-word rc-word-b self-end font-display" aria-hidden="true" data-rc-word data-rc-from="right">{[...'Cobra.'].map((l) => <span data-rc-l>{l}</span>)}</p>
+  </div>
+</section>
+
+<style>
+  .rc {
+    --rc-pos: 58% 30%;
+    color: #fff;
+  }
+  .rc-foto {
+    object-position: var(--rc-pos);
+  }
+  .rc-word span {
+    display: inline-block;
+  }
+  /* Velo plano, solo lo necesario para contraste AA del blanco sobre la foto */
+  .rc-scrim {
+    background: rgb(10 12 16 / 0.42);
+  }
+  .rc-word {
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+    font-size: 23vw;
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+    white-space: nowrap;
+  }
+  .rc-word-a {
+    margin: 1rem 0 0 -0.04em;
+    padding-left: 1rem;
+  }
+  .rc-word-b {
+    margin: 0 -0.03em 1rem 0;
+    padding-right: 1rem;
+  }
+  @media (min-width: 640px) {
+    .rc-word { font-size: 21vw; }
+    .rc-word-a { padding-left: 1.5rem; }
+    .rc-word-b { padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .rc-word { font-size: 21vw; }
+    .rc-word-a { margin: -0.02em 0 0 -0.04em; padding-left: 0; }
+    .rc-word-b { margin: 0 -0.04em -0.1em 0; padding-right: 0; }
+    .rc { --rc-pos: center; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Las palabras ya son visibles en el HTML; solo se ocultan aquí, cuando JS confirma que puede animarlas.
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const root = document.querySelector<HTMLElement>('[data-rc]');
+    if (!root) return;
+    const photo = root.querySelector<HTMLElement>('.rc-foto');
+
+    root.querySelectorAll<HTMLElement>('[data-rc-word]').forEach((word) => {
+      const dir = word.dataset.rcFrom === 'right' ? 1 : -1;
+      gsap.from(word.querySelectorAll('[data-rc-l]'), {
+        xPercent: dir * 40,
+        yPercent: 35,
+        autoAlpha: 0,
+        stagger: 0.07,
+        ease: 'none',
+        scrollTrigger: { trigger: root, start: 'top 85%', end: 'top 15%', scrub: 0.6 },
+      });
+    });
+
+    if (photo) {
+      gsap.fromTo(
+        photo,
+        { scale: 1.12 },
+        { scale: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } },
+      );
+    }
+  });
+
+  document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
+</script>
