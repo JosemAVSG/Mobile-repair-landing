@@ -1,34 +1,34 @@
 import type { ComparisonGroup } from './types';
 
-// Source of truth: what the app does today (see .agents/odd/tasks/planes-basico-pro.md).
-export const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
+// Source of truth: what the app does today (single plan; see the plan catalog in src/data/site.ts).
+export const INCLUDED_GROUPS: readonly ComparisonGroup[] = [
   {
     title: 'Operación del taller',
     rows: [
-      { label: 'Órdenes de reparación con historial', basico: true, pro: true },
-      { label: 'Seguimiento público por QR con fotos', basico: true, pro: true },
-      { label: 'Clientes, marcas y modelos', basico: true, pro: true },
-      { label: 'Inventario operativo de repuestos', basico: true, pro: true },
-      { label: 'Técnicos con usuario propio', basico: 'Hasta 3', pro: 'Hasta 8', hint: 'Incluye al administrador' },
+      { label: 'Órdenes de reparación con historial' },
+      { label: 'Seguimiento público por QR con fotos' },
+      { label: 'Clientes, marcas y modelos' },
+      { label: 'Inventario operativo de repuestos' },
+      { label: 'Técnicos con usuario propio', value: 'Hasta 5 (incluye al administrador)' },
     ],
   },
   {
     title: 'Cobros',
     rows: [
-      { label: 'Anticipos', basico: true, pro: true },
-      { label: 'Métodos de cobro', basico: true, pro: true },
-      { label: 'Comprobantes de pago', basico: true, pro: true },
-      { label: 'Cobra al aprobar el presupuesto con tu propia cuenta Wompi', basico: false, pro: true },
-      { label: 'Branding de tu taller (logo y color)', basico: true, pro: true },
+      { label: 'Anticipos' },
+      { label: 'Métodos de cobro' },
+      { label: 'Comprobantes de pago' },
+      { label: 'Cobra al aprobar el presupuesto con tu propia cuenta Wompi' },
+      { label: 'Branding de tu taller (logo y color)' },
     ],
   },
   {
     title: 'Control y crecimiento',
     rows: [
-      { label: 'Dashboard esencial', basico: true, pro: true },
-      { label: 'Sabe cuánto ganas por reparación (ingresos, costo de repuestos y margen)', basico: false, pro: true },
-      { label: 'Alertas de stock bajo', basico: false, pro: true },
-      { label: 'Pide al proveedor por WhatsApp en un clic', basico: false, pro: true },
+      { label: 'Dashboard del taller' },
+      { label: 'Sabe cuánto ganas por reparación (ingresos, costo de repuestos y margen)' },
+      { label: 'Alertas de stock bajo' },
+      { label: 'Pide al proveedor por WhatsApp en un clic' },
     ],
   },
 ];

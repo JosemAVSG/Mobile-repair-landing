@@ -4,6 +4,11 @@ import { getPlans } from '../data/plans';
 import PlanComparison from './arc/blocks/plan-comparison/plan-comparison';
 
 const plans = await getPlans();
+// Talleres con más de 5 técnicos: contacto directo (mismo criterio que Cta.astro)
+const contactSubject = encodeURIComponent(`Más de 5 técnicos en ${site.name}`);
+const contactUrl = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}?text=${contactSubject}`
+  : `mailto:${site.contactEmail}?subject=${contactSubject}`;
 // Sin precio en USD para algún plan no se ofrece la moneda (todo queda en pesos)
 const hasUsd = plans.every((p) => p.priceUsd > 0);
 ---
@@ -25,11 +30,12 @@ const hasUsd = plans.every((p) => p.priceUsd > 0);
         client:visible
         plans={plans.map(({ id, name, price, priceUsd, priceAnnual, priceUsdAnnual, tagline, highlighted }) => ({ id, name, price, priceUsd, priceAnnual, priceUsdAnnual, tagline, highlighted }))}
         signupUrl={site.signupUrl}
+        contactUrl={contactUrl}
       />
     </div>
 
     <p class="cur-cop mt-8 text-sm text-muted">
-      Precios en pesos colombianos. El cobro es mensual o anual (2 meses gratis) con tarjeta a través de Wompi, en ambos planes (es el pago de tu suscripción a Fixtri, aparte del Wompi de tu taller); puedes cambiar de plan o
+      Precios en pesos colombianos. El cobro es mensual o anual (2 meses gratis) con tarjeta a través de Wompi (es el pago de tu suscripción a Fixtri, aparte del Wompi de tu taller); puedes
       cancelar desde la app.
     </p>
     {

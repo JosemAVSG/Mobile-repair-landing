@@ -47,7 +47,7 @@ export const comparison = [
   {
     situation: 'Saber si hay un repuesto',
     before: 'Ir a mirar la caja',
-    after: 'Stock al día; con Pro, alertas de faltantes',
+    after: 'Stock al día y alertas de faltantes',
   },
   {
     situation: 'Quién está con qué equipo',
@@ -70,8 +70,7 @@ export const features = [
   {
     icon: 'Package',
     title: 'Repuestos e inventario',
-    text: 'Entradas, salidas y stock al día en todos los planes. Con Pro, además, alertas de stock bajo y pedidos a tus proveedores por WhatsApp.',
-    tag: 'Alertas: Pro',
+    text: 'Entradas, salidas y stock al día, con alertas de stock bajo y pedidos a tus proveedores por WhatsApp.',
   },
   {
     icon: 'Users',
@@ -86,48 +85,47 @@ export const features = [
   {
     icon: 'ChartLine',
     title: 'Métricas del taller',
-    text: 'Dashboard esencial con equipos activos y entregados. Con Pro, el tablero completo con ingresos, costos y ganancia.',
-    tag: 'Completo: Pro',
+    text: 'Tablero con equipos activos y entregados, más ingresos, costos y ganancia del período.',
   },
 ];
 
-// Módulos del carrusel. plan: 'both' = Básico y Pro, 'pro' = solo Pro.
+// Módulos del carrusel.
 export const modules = [
   {
-    icon: 'ClipboardPlus', title: 'Crea la orden en segundos', text: 'Cliente, equipo, falla y costo de revisión en un solo flujo guiado.', plan: 'both',
+    icon: 'ClipboardPlus', title: 'Crea la orden en segundos', text: 'Cliente, equipo, falla y costo de revisión en un solo flujo guiado.',
     media: { kind: 'video', name: 'crear-orden', width: 720, height: 666, alt: 'Grabación de la pantalla de nueva reparación: se completan los detalles y el costo de revisión.' },
   },
   {
-    icon: 'QrCode', title: 'Ticket con código QR', text: 'Imprime el ticket para el cliente y otro para el técnico, en papel de 58 u 80 mm.', plan: 'both',
+    icon: 'QrCode', title: 'Ticket con código QR', text: 'Imprime el ticket para el cliente y otro para el técnico, en papel de 58 u 80 mm.',
     media: { kind: 'video', name: 'ticket-qr', width: 560, height: 888, alt: 'Grabación del ticket QR de equipo, con versión para el cliente y para el técnico.' },
   },
   {
-    icon: 'BadgeCheck', title: 'Presupuesto aprobado por el cliente', text: 'El cliente abre su QR, ve el presupuesto y lo aprueba desde su celular.', plan: 'both',
+    icon: 'BadgeCheck', title: 'Presupuesto aprobado por el cliente', text: 'El cliente abre su QR, ve el presupuesto y lo aprueba desde su celular.',
     media: { kind: 'video', name: 'presupuesto', width: 600, height: 810, alt: 'Grabación de la página pública de seguimiento donde el cliente aprueba el presupuesto.' },
   },
   {
-    icon: 'HandCoins', title: 'Anticipos', text: 'Recibe un abono al ingresar el equipo y queda descontado del total al cobrar.', plan: 'both',
+    icon: 'HandCoins', title: 'Anticipos', text: 'Recibe un abono al ingresar el equipo y queda descontado del total al cobrar.',
     media: { kind: 'video', name: 'anticipo', width: 1100, height: 432, alt: 'Grabación del registro de un anticipo en el detalle de la orden.' },
   },
   {
-    icon: 'Wallet', title: 'Métodos de cobro', text: 'Registra cómo te pagó el cliente en cada cobro y mantén tus cierres ordenados.', plan: 'both',
+    icon: 'Wallet', title: 'Métodos de cobro', text: 'Registra cómo te pagó el cliente en cada cobro y mantén tus cierres ordenados.',
     media: { kind: 'image', fit: 'cover', name: 'metodos-cobro', width: 800, height: 878, alt: 'Sección Métodos de cobro de Configuración: cuenta de ahorros como método predeterminado, billetera digital y link de pago, cada uno con botones para editar, desactivar o eliminar. Datos de ejemplo.' },
   },
-  { icon: 'FileCheck', title: 'Comprobantes de pago', text: 'Adjunta el comprobante a la orden y mantén el respaldo de cada cobro.', plan: 'both', media: { kind: 'illustration', id: 'receipt' } },
+  { icon: 'FileCheck', title: 'Comprobantes de pago', text: 'Adjunta el comprobante a la orden y mantén el respaldo de cada cobro.', media: { kind: 'illustration', id: 'receipt' } },
   {
-    icon: 'BellRing', title: 'Alertas de stock y reposición', text: 'El dashboard te muestra los repuestos con stock bajo o agotado, para que repongas antes de quedarte sin ellos.', plan: 'pro',
+    icon: 'BellRing', title: 'Alertas de stock y reposición', text: 'El dashboard te muestra los repuestos con stock bajo o agotado, para que repongas antes de quedarte sin ellos.',
     media: { kind: 'image', fit: 'contain', name: 'alertas-reposicion', width: 1000, height: 573, alt: 'Tarjeta Repuestos por reponer del dashboard con cuatro repuestos bajo su mínimo, en naranja los que quedan pocos y en rojo los agotados.' },
   },
   {
-    icon: 'MessageCircle', title: 'Reposición por WhatsApp', text: 'Arma el pedido de repuestos y envíalo a tus proveedores por WhatsApp.', plan: 'pro',
+    icon: 'MessageCircle', title: 'Reposición por WhatsApp', text: 'Arma el pedido de repuestos y envíalo a tus proveedores por WhatsApp.',
     media: { kind: 'image', fit: 'cover', name: 'reposicion-whatsapp', width: 800, height: 691, alt: 'Ventana Reponer inventario: cuatro repuestos bajo su mínimo con la cantidad a pedir y el botón Enviar por WhatsApp al proveedor. Datos de ejemplo.' },
   },
   {
-    icon: 'ChartLine', title: 'Dashboard completo', text: 'Ingresos por entrega, costo de repuestos, ganancia y margen del período, en un solo vistazo.', plan: 'pro',
+    icon: 'ChartLine', title: 'Dashboard completo', text: 'Ingresos por entrega, costo de repuestos, ganancia y margen del período, en un solo vistazo.',
     media: { kind: 'image', fit: 'contain', name: 'dashboard-completo', width: 1200, height: 461, alt: 'Dashboard con tres tarjetas grandes: ganancia con 60% de margen, ingresos por entrega y costo de repuestos, más cuatro contadores de reparaciones y clientes. Datos de ejemplo.' },
   },
   {
-    icon: 'ChartPie', title: 'Gráficas de órdenes y movimientos', text: 'Mira cómo se reparten tus órdenes por estado y cómo entran y salen los repuestos de tu inventario.', plan: 'pro',
+    icon: 'ChartPie', title: 'Gráficas de órdenes y movimientos', text: 'Mira cómo se reparten tus órdenes por estado y cómo entran y salen los repuestos de tu inventario.',
     media: { kind: 'image', fit: 'contain', name: 'graficas', width: 1200, height: 714, alt: 'Gráfica de dona con las órdenes por estado y gráfica de barras con las entradas y salidas recientes de stock. Datos de ejemplo.' },
   },
 ] as const;
@@ -155,15 +153,19 @@ export const faqs = [
   },
   {
     q: '¿Puedo tener varios técnicos?',
-    a: 'Sí. Cada técnico tiene su propio usuario y puedes asignarle órdenes. Básico incluye hasta 3 usuarios (contando al administrador) y Pro hasta 8.',
+    a: 'Sí. Cada técnico tiene su propio usuario y puedes asignarle órdenes. El plan incluye hasta 5 técnicos (contando al administrador).',
   },
   {
     q: '¿Puedo usar la marca de mi taller?',
     a: 'Sí. Desde la configuración subes tu logo y eliges el color de tu taller.',
   },
   {
-    q: '¿Qué diferencia hay entre Básico y Pro?',
-    a: 'Ambos incluyen órdenes, QR, clientes, inventario, anticipos, métodos de cobro manuales y comprobantes. Pro suma el cobro en línea con tu propia cuenta Wompi, hasta 8 técnicos, dashboard completo con ingresos y ganancia, alertas de stock y reposición con pedidos por WhatsApp.',
+    q: '¿Qué incluye el plan?',
+    a: 'Un solo plan con todo: órdenes, QR, clientes, inventario, anticipos, métodos de cobro y comprobantes, cobro al aprobar el presupuesto con tu propia cuenta Wompi, dashboard con ingresos y ganancia, alertas de stock y reposición con pedidos por WhatsApp. Hasta 5 técnicos, contando al administrador.',
+  },
+  {
+    q: '¿Tengo más de 5 técnicos?',
+    a: 'Escríbenos y armamos una propuesta para tu taller o tus sucursales. El precio se calcula por cada técnico adicional.',
   },
 ];
 
@@ -171,34 +173,19 @@ export const faqs = [
 // Estos valores solo se usan si el API no responde al compilar; deben coincidir con los del API.
 export const plans = [
   {
-    id: 'basico',
-    name: 'Básico',
-    price: 49900,
-    priceUsd: 15,
-    priceAnnual: 499000,
-    priceUsdAnnual: 150,
-    tagline: 'Para el taller que arranca a ordenarse: reparaciones, clientes e inventario.',
+    id: 'pro',
+    name: 'Plan único',
+    price: 74900,
+    priceUsd: 22,
+    priceAnnual: 749000,
+    priceUsdAnnual: 220,
+    tagline: 'Todo Fixtri para tu taller, con hasta 5 técnicos.',
     features: [
-      'Hasta 3 técnicos (incluido el administrador)',
+      'Hasta 5 técnicos (incluido el administrador)',
       'Reparaciones, clientes e inventario',
       'Anticipos, cobros manuales (efectivo, transferencia) y comprobantes de pago',
-      'Dashboard esencial',
-    ],
-    highlighted: false,
-  },
-  {
-    id: 'pro',
-    name: 'Pro',
-    price: 99900,
-    priceUsd: 30,
-    priceAnnual: 999000,
-    priceUsdAnnual: 300,
-    tagline: 'Para el taller que quiere saber cuánto gana, no solo cuánto factura.',
-    features: [
-      'Hasta 8 técnicos (incluido el administrador)',
-      'Todo lo del plan Básico',
-      'Sabe cuánto ganas por reparación: ingresos, costo de repuestos y margen',
-      'Controla tu inventario de repuestos con alertas de stock bajo',
+      'Dashboard con ingresos, costo de repuestos y margen',
+      'Alertas de stock bajo',
       'Pide al proveedor en un clic, por WhatsApp',
       'Cobra al aprobar el presupuesto, antes de entregar, con tu propia cuenta Wompi',
     ],
