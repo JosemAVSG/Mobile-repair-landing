@@ -1,12 +1,9 @@
-export type PlanId = 'basico' | 'pro';
-
-/** Value of a feature in one plan: included, not included, or a short qualifier (e.g. "Hasta 3"). */
-export type CellValue = boolean | string;
+export type PlanId = 'pro';
 
 export interface ComparisonRow {
   label: string;
-  basico: CellValue;
-  pro: CellValue;
+  /** Short qualifier shown next to the label (e.g. "Hasta 5"). */
+  value?: string;
   /** Short helper shown under the label. */
   hint?: string;
 }
@@ -31,7 +28,6 @@ export interface ModuleSlide {
   icon: string;
   title: string;
   text: string;
-  plan: 'both' | 'pro';
   /** Pre-rendered SVG markup for the icon (generated server-side). */
   iconSvg?: string;
   /** Optional visual: a looping clip or an HTML/CSS illustration. */
@@ -40,11 +36,11 @@ export interface ModuleSlide {
 
 export type Billing = 'monthly' | 'yearly';
 
-export type PlanKey = 'basico' | 'pro';
-
 export interface PlanComparisonProps {
   plans: readonly PlanSummary[];
   signupUrl: string;
+  /** Link (WhatsApp or mailto) for shops with more than 5 technicians. */
+  contactUrl: string;
 }
 
 export type IllustrationId = 'receipt';

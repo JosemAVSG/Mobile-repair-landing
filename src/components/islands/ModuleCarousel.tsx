@@ -49,11 +49,6 @@ export default function ModuleCarousel({ slides }: Props) {
           >
             <div className="flex items-start justify-between gap-3">
               <span className="text-kapton-ink" dangerouslySetInnerHTML={{ __html: s.iconSvg ?? '' }} />
-              <span
-                className={`label-mono rounded-sm border px-2 py-0.5 ${s.plan === 'pro' ? 'border-kapton-ink text-kapton-ink' : 'border-border text-muted'}`}
-              >
-                {s.plan === 'pro' ? 'Solo Pro' : 'Básico y Pro'}
-              </span>
             </div>
             {s.media && (
               <div className="mt-5">
