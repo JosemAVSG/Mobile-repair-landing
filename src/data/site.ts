@@ -11,6 +11,9 @@ export const site = {
   // URL absoluta del aviso de privacidad. La app (otro dominio) la usa para enlazar.
   privacyUrl: 'https://fixtri.jglabs.tech/privacidad',
   trialDays: 7,
+  // Video de fondo del hero (opcional). Sin valor, el hero no carga ningún video.
+  // Para activarlo: sube un clip corto (5-8 s, sin audio, ~1-2 MB) a public/video/ y define src.
+  heroVideo: { src: '/video/hero.mp4', poster: '/video/hero.jpg' } as { src: string; webm?: string; poster?: string } | undefined,
   contactEmail: 'soporte.fixtri@gmail.com',
   // Número en formato internacional sin "+" (ej: 573001234567). Vacío = no se muestra el botón.
   whatsapp: '573114390119',
