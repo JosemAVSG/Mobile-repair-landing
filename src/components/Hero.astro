@@ -4,7 +4,24 @@ import Icon from './Icon.astro';
 import Ticket from './Ticket.astro';
 ---
 
-<section id="hero" class="bg-graphite text-on-dark">
+<section id="hero" class="relative isolate overflow-hidden bg-graphite text-on-dark">
+  {
+    site.heroVideo && (
+      <div class="hero-video absolute inset-0 -z-10" aria-hidden="true">
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={site.heroVideo.poster}
+          data-src={site.heroVideo.src}
+          data-webm={site.heroVideo.webm}
+          class="h-full w-full object-cover opacity-30"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/80 to-graphite/40" />
+      </div>
+    )
+  }
   <div class="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-28 pb-16 sm:px-6 lg:min-h-svh lg:grid-cols-12 lg:gap-8 lg:pt-24 lg:pb-12">
     <div class="lg:col-span-7">
       <p class="label-mono tape inline-block">Software para servicio técnico</p>
@@ -33,3 +50,34 @@ import Ticket from './Ticket.astro';
     </div>
   </div>
 </section>
+
+{
+  site.heroVideo && (
+    <script>
+      // El video solo se descarga en escritorio, con movimiento permitido y sin ahorro de datos.
+      const video = document.querySelector<HTMLVideoElement>('#hero video[data-src]');
+      const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+      const ok =
+        video &&
+        window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches &&
+        !conn?.saveData;
+      if (ok) {
+        const { src, webm } = video.dataset;
+        if (webm) {
+          const s = document.createElement('source');
+          s.src = webm;
+          s.type = 'video/webm';
+          video.append(s);
+        }
+        if (src) {
+          const s = document.createElement('source');
+          s.src = src;
+          s.type = 'video/mp4';
+          video.append(s);
+        }
+        video.load();
+        video.play().catch(() => {});
+      }
+    </script>
+  )
+}
