@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
+import HeroBackground from '../components/HeroBackground.astro';
 import { site } from '../data/site';
 import { getPlans } from '../data/plans';
 import { tiers, tierLabel, affiliateSteps, affiliateRules, affiliateFaqs } from '../data/affiliates';
@@ -38,7 +39,8 @@ const calc = JSON.stringify({
   </header>
 
   <main id="contenido">
-    <section class="bg-graphite pb-20 text-on-dark">
+    <section class="relative isolate overflow-hidden bg-graphite pb-20 text-on-dark">
+      <HeroBackground />
       <div class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-20">
         <p class="label-mono tape inline-block">Programa de promotores</p>
         <h1 class="mt-6 max-w-3xl text-[2.125rem] leading-[1.05] font-extrabold tracking-[-0.02em] sm:text-5xl lg:text-[3.5rem]">
