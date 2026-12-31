@@ -17,7 +17,7 @@ export const site = {
   contactEmail: 'soporte.fixtri@gmail.com',
   // Número en formato internacional sin "+" (ej: 573001234567). Vacío = no se muestra el botón.
   whatsapp: '573114390119',
-  ctaLabel: 'Pedir demo',
+  ctaLabel: 'Registrarse gratis',
 };
 
 // Estados tal como los nombra la app (StatusBadge.tsx del front)
