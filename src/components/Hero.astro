@@ -16,7 +16,8 @@ import Ticket from './Ticket.astro';
       <p class="mt-6 max-w-[38rem] text-lg leading-relaxed text-on-dark-muted">{site.description}</p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a
-          href="#contacto"
+          href={site.signupUrl}
+          data-signup-plan="pro"
           class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-kapton px-6 font-semibold text-ink transition-[filter] duration-[120ms] hover:brightness-95"
         >
           {site.ctaLabel}
